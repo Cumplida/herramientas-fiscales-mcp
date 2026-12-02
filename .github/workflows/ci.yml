@@ -36,7 +36,7 @@ jobs:
         run: |
           npm pack --silent
           cd "$(mktemp -d)"
-          npx --yes "$GITHUB_WORKSPACE"/herramientas-fiscales-mcp-*.tgz --version
+          npx --yes --package "$(ls "$GITHUB_WORKSPACE"/herramientas-fiscales-mcp-*.tgz)" herramientas-fiscales-mcp --version
 
   librerias:
     name: Copias al día con cada librería
