@@ -1,0 +1,88 @@
+{
+  "_nota": "Batería compartida: la leen js/test/casos.test.js y python/tests/test_casos.py. Los RFC y nombres de estos datos de prueba son inventados.",
+  "datos_69b": {
+    "fecha_de_corte": "2026-10-31",
+    "columnas": ["rfc", "nombre", "situacion", "presuncion_publicacion_dof", "definitivo_publicacion_dof"],
+    "filas": [
+      ["EJE010101AB1", "EJEMPLO DE AVALÚOS, S.A. DE C.V.", "Definitivo", "2025-03-10", "2025-09-22"],
+      ["EJE010101AB1", "EJEMPLO DE AVALÚOS, S.A. DE C.V.", "Sentencia Favorable", "2019-01-15", "2019-06-03"],
+      ["PRUE800101AB2", "PRUEBA PÉREZ ÑANDÚ", "Presunto", "2026-08-14", ""],
+      ["MUE020202CD3", "MUESTRA COMERCIAL, S.C.", "Desvirtuado", "2024-02-01", ""],
+      ["XXXXXXXXXXXX", "Información suprimida en cumplimiento de una ejecutoria", "Sentencia Favorable", "", ""]
+    ]
+  },
+  "datos_69": {
+    "fecha_declarada_por_el_sat": "2026-10-01",
+    "supuestos": [
+      {"clave": "firmes", "nombre": "Créditos fiscales firmes", "fraccion": "I"},
+      {"clave": "no_localizados", "nombre": "No localizados", "fraccion": "III"}
+    ],
+    "columnas": ["rfc", "nombre", "supuesto", "fecha_de_publicacion"],
+    "filas": [
+      ["PRUE800101AB2", "PRUEBA PEREZ NANDU", 0, "2014-01-01"],
+      ["OTR030303EF4", "OTRA EMPRESA DE EJEMPLO SA DE CV", 1, "2020-05-01"]
+    ]
+  },
+  "normalizar_rfc": [
+    {"texto": " eje-010101-ab1 ", "resultado": "EJE010101AB1"},
+    {"texto": "prue 800101 ab2", "resultado": "PRUE800101AB2"}
+  ],
+  "normalizar_nombre": [
+    {"texto": "Ejemplo de Avalúos, S.A. de C.V.", "resultado": "EJEMPLO DE AVALUOS SA DE CV"},
+    {"texto": "  Prueba   Pérez-Ñandú ", "resultado": "PRUEBA PEREZ NANDU"}
+  ],
+  "extraer": [
+    {"nombre": "una columna pegada", "texto": "EJE010101AB1\nprue800101ab2\n\nMUE020202CD3", "rfcs": ["EJE010101AB1", "PRUE800101AB2", "MUE020202CD3"], "repetidos": 0, "genericos": []},
+    {"nombre": "CSV con encabezado y otras columnas", "texto": "RFC,Nombre,Monto\nEJE010101AB1,Ejemplo,\"1,200.00\"\nSIN123456ZZ9,Otro,50", "rfcs": ["EJE010101AB1", "SIN123456ZZ9"], "repetidos": 0, "genericos": []},
+    {"nombre": "repetidos y genéricos", "texto": "EJE010101AB1\neje010101ab1\nXAXX010101000\nXEXX010101000", "rfcs": ["EJE010101AB1"], "repetidos": 1, "genericos": ["XAXX010101000", "XEXX010101000"]},
+    {"nombre": "con guiones o espacios", "texto": "EJE-010101-AB1; PRUE 800101 AB2", "rfcs": ["EJE010101AB1", "PRUE800101AB2"], "repetidos": 0, "genericos": []},
+    {"nombre": "no toma un RFC pegado a otras letras o cifras", "texto": "AXEJE010101AB1 EJE010101AB12 1EJE010101AB1", "rfcs": [], "repetidos": 0, "genericos": []},
+    {"nombre": "texto sin RFC", "texto": "Proveedor sin dato\n12345", "rfcs": [], "repetidos": 0, "genericos": []}
+  ],
+  "cruzar": [
+    {
+      "nombre": "sólo contra el 69-B",
+      "con_69": false,
+      "entrada": "EJE010101AB1\nPRUE800101AB2\nSIN123456ZZ9\nEJE010101AB1",
+      "revisados": 3,
+      "repetidos": 1,
+      "coincidencias": [
+        {"rfc": "EJE010101AB1", "situaciones": ["69-B · Definitivo", "69-B · Sentencia Favorable"]},
+        {"rfc": "PRUE800101AB2", "situaciones": ["69-B · Presunto"]}
+      ],
+      "sin_coincidencia": ["SIN123456ZZ9"],
+      "por_situacion": {"69-B · Definitivo": 1, "69-B · Sentencia Favorable": 1, "69-B · Presunto": 1}
+    },
+    {
+      "nombre": "contra el 69-B y el 69",
+      "con_69": true,
+      "entrada": "PRUE800101AB2\nOTR030303EF4\nMUE020202CD3",
+      "revisados": 3,
+      "repetidos": 0,
+      "coincidencias": [
+        {"rfc": "PRUE800101AB2", "situaciones": ["69-B · Presunto", "69 · Créditos fiscales firmes"]},
+        {"rfc": "OTR030303EF4", "situaciones": ["69 · No localizados"]},
+        {"rfc": "MUE020202CD3", "situaciones": ["69-B · Desvirtuado"]}
+      ],
+      "sin_coincidencia": [],
+      "por_situacion": {"69-B · Presunto": 1, "69 · Créditos fiscales firmes": 1, "69 · No localizados": 1, "69-B · Desvirtuado": 1}
+    },
+    {
+      "nombre": "el RFC suprimido por el SAT nunca coincide",
+      "con_69": false,
+      "entrada": "XXXXXXXXXXXX",
+      "revisados": 0,
+      "repetidos": 0,
+      "coincidencias": [],
+      "sin_coincidencia": [],
+      "por_situacion": {}
+    }
+  ],
+  "buscar": [
+    {"consulta": "avaluos", "con_69": false, "rfcs": ["EJE010101AB1", "EJE010101AB1"]},
+    {"consulta": "Pérez ñandú", "con_69": true, "rfcs": ["PRUE800101AB2", "PRUE800101AB2"]},
+    {"consulta": "eje-010101-ab1", "con_69": false, "rfcs": ["EJE010101AB1", "EJE010101AB1"]},
+    {"consulta": "suprimida", "con_69": false, "rfcs": []},
+    {"consulta": "sa", "con_69": false, "rfcs": []}
+  ]
+}

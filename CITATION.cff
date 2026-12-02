@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si usa este repositorio, cítelo como se indica aquí. Autor: Cumplida."
+title: "herramientas-fiscales-mcp: herramientas fiscales de México para asistentes de inteligencia artificial, por MCP"
+abstract: "Servidor MCP local que valida RFC y CURP, cuenta plazos en días hábiles, calcula recargos y actualización, lee CFDI, cruza RFC con las listas 69-B, calcula ISR de sueldos, aguinaldo y finiquito y devuelve tarifas e indicadores oficiales, cada resultado con su procedimiento y su fundamento."
+type: software
+authors:
+  - name: "Cumplida"
+    website: "https://cumplida.com"
+    email: "hola@cumplida.com"
+    city: "Zapopan"
+    region: "Jalisco"
+    country: "MX"
+version: "0.1.0"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/Cumplida/herramientas-fiscales-mcp"
+url: "https://cumplida.com/herramientas"
+keywords:
+  - "SAT"
+  - "México"
+  - "MCP"
+  - "CFDI"
+  - "RFC"
+  - "impuestos"

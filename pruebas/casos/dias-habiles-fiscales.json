@@ -1,0 +1,55 @@
+{
+  "descripcion": "Batería compartida: la corren las pruebas de JavaScript (js/test) y de Python (python/tests). Cada caso se contó a mano contra el calendario, el artículo 12 del CFF y la regla 2.1.6 de la RMF del año.",
+  "es_dia_habil": [
+    { "nombre": "Primer lunes de febrero de 2026 (5 de febrero)", "fecha": "2026-02-02", "habil": false, "motivos": ["feriado"] },
+    { "nombre": "Tercer lunes de marzo de 2026 (21 de marzo)", "fecha": "2026-03-16", "habil": false, "motivos": ["feriado"] },
+    { "nombre": "Tercer lunes de noviembre de 2026 (20 de noviembre)", "fecha": "2026-11-16", "habil": false, "motivos": ["feriado"] },
+    { "nombre": "5 de mayo de 2026, martes", "fecha": "2026-05-05", "habil": false, "motivos": ["feriado"] },
+    { "nombre": "Jueves santo 2026, inhábil por la RMF", "fecha": "2026-04-02", "habil": false, "motivos": ["inhabil_sat"] },
+    { "nombre": "2 de noviembre de 2026, inhábil por la Cuarta modificación a la RMF", "fecha": "2026-11-02", "habil": false, "motivos": ["inhabil_sat"] },
+    { "nombre": "Vacaciones de julio de 2026, para un trámite", "fecha": "2026-07-22", "habil": false, "motivos": ["vacaciones_sat"] },
+    { "nombre": "Vacaciones de julio de 2026, para una declaración", "fecha": "2026-07-22", "modo": "declaracion", "habil": true, "motivos": [], "aviso_contiene": "segundo párrafo" },
+    { "nombre": "25 de diciembre de 2025: feriado y vacaciones", "fecha": "2025-12-25", "habil": false, "motivos": ["feriado", "vacaciones_sat"] },
+    { "nombre": "Día común", "fecha": "2026-06-15", "habil": true, "motivos": [] },
+    { "nombre": "Diciembre de 2026: hábil, con aviso de que faltan las vacaciones", "fecha": "2026-12-21", "habil": true, "motivos": [], "aviso_contiene": "no había publicado" },
+    { "nombre": "Año sin datos del SAT", "fecha": "2027-03-10", "habil": true, "motivos": [], "aviso_contiene": "No hay datos" },
+    { "nombre": "1 de octubre de 2024, transmisión del Poder Ejecutivo", "fecha": "2024-10-01", "habil": false, "motivos": ["inhabil_sat"] },
+    { "nombre": "1 de diciembre de 2018: sábado y transmisión", "fecha": "2018-12-01", "habil": false, "motivos": ["sabado", "feriado"] },
+    { "nombre": "Domingo", "fecha": "2026-03-01", "habil": false, "motivos": ["domingo"] }
+  ],
+  "sumar": [
+    { "nombre": "Cinco días que cruzan las vacaciones de julio (trámite)", "desde": "2026-07-15", "dias": 5, "vence": "2026-08-05" },
+    { "nombre": "Los mismos cinco días para una declaración", "desde": "2026-07-15", "dias": 5, "modo": "declaracion", "vence": "2026-07-22" },
+    { "nombre": "Tres días que cruzan el fin de año 2025-2026", "desde": "2025-12-17", "dias": 3, "vence": "2026-01-07" },
+    { "nombre": "Diez días en diciembre de 2026, con aviso", "desde": "2026-12-10", "dias": 10, "vence": "2026-12-24", "aviso_contiene": "no había publicado" },
+    { "nombre": "Cero días", "desde": "2026-06-15", "dias": 0, "vence": "2026-06-15" }
+  ],
+  "contar": [
+    { "nombre": "Abril de 2026 sin el 1 (jueves y viernes santos inhábiles)", "desde": "2026-04-01", "hasta": "2026-04-30", "dias": 19 },
+    { "nombre": "Mismo día", "desde": "2026-06-15", "hasta": "2026-06-15", "dias": 0 }
+  ],
+  "notificacion": [
+    { "nombre": "Recurso de revocación: 30 días desde una notificación del jueves 26 de marzo de 2026", "fecha": "2026-03-26", "dias": 30, "surte_efectos": "2026-03-27", "vence": "2026-05-14", "saltados_entre_semana": ["2026-04-02", "2026-04-03", "2026-05-01", "2026-05-05"] },
+    { "nombre": "Notificación en sábado", "fecha": "2026-03-28", "dias": 10, "surte_efectos": "2026-03-30", "vence": "2026-04-15" }
+  ],
+  "vencimiento_en_fecha": [
+    { "nombre": "Día 17 que cae en sábado (enero de 2026)", "fecha": "2026-01-17", "modo": "declaracion", "pago_en_banco": false, "vence": "2026-01-19", "prorrogado": true, "fundamento": "CFF, artículo 12, quinto párrafo" },
+    { "nombre": "Viernes, pago en banco: pasa al lunes aunque sea vacaciones del SAT", "fecha": "2026-07-17", "modo": "declaracion", "pago_en_banco": true, "vence": "2026-07-20", "prorrogado": true, "fundamento": "CFF, artículo 12, quinto párrafo", "fundamento_viernes": "Código Fiscal de la Federación, artículo 12, quinto párrafo" },
+    { "nombre": "Viernes, sin pago en banco: no se mueve", "fecha": "2026-07-17", "modo": "declaracion", "pago_en_banco": false, "vence": "2026-07-17", "prorrogado": false },
+    { "nombre": "Trámite que vence en las vacaciones de fin de año", "fecha": "2025-12-31", "modo": "tramite", "pago_en_banco": false, "vence": "2026-01-05", "prorrogado": true }
+  ],
+  "por_meses": [
+    { "nombre": "Un mes desde el 31 de enero: febrero no tiene 31", "desde": "2026-01-31", "meses": 1, "vence": "2026-03-02", "aviso_contiene": "cuarto párrafo", "fundamento": "CFF, artículo 12, cuarto y quinto párrafos" },
+    { "nombre": "Un mes desde el 15 de marzo", "desde": "2026-03-15", "meses": 1, "vence": "2026-04-15" },
+    { "nombre": "Un año desde el 29 de febrero de 2024", "desde": "2024-02-29", "meses": 12, "vence": "2025-03-03", "aviso_contiene": "cuarto párrafo" }
+  ],
+  "inhabiles_entre_semana": {
+    "anio": 2026,
+    "fechas": ["2026-01-01", "2026-01-02", "2026-02-02", "2026-03-16", "2026-04-02", "2026-04-03", "2026-05-01", "2026-05-05", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-09-16", "2026-11-02", "2026-11-16", "2026-12-25"]
+  },
+  "errores": [
+    { "nombre": "Fecha que no existe", "funcion": "es_dia_habil", "args": ["2026-02-30"], "contiene": "no existe" },
+    { "nombre": "Formato equivocado", "funcion": "es_dia_habil", "args": ["30/03/2026"], "contiene": "AAAA-MM-DD" },
+    { "nombre": "Días negativos", "funcion": "sumar_dias_habiles", "args": ["2026-03-02", -1], "contiene": "entero" }
+  ]
+}

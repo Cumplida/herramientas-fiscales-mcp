@@ -1,0 +1,44 @@
+{
+  "herramienta": "validar_curp",
+  "argumentos": {
+    "curp": "ZAZZ800101HNEZZZ01",
+    "hoy": "2026-12-01"
+  },
+  "respuesta": {
+    "resultado": {
+      "entrada": "ZAZZ800101HNEZZZ01",
+      "curp": "ZAZZ800101HNEZZZ01",
+      "valido": true,
+      "errores": [],
+      "advertencias": [],
+      "fechaDeNacimiento": "1980-01-01",
+      "sexo": "H",
+      "entidad": "Nacido en el extranjero",
+      "digitoEsperado": "1"
+    },
+    "procedimiento": [
+      "Se normalizó la entrada a ZAZZ800101HNEZZZ01.",
+      "Se revisó la estructura: cuatro letras, fecha AAMMDD, sexo (H, M o X), entidad de nacimiento, tres consonantes internas, diferenciador de siglo y dígito.",
+      "Fecha de nacimiento leída: 1980-01-01 (el siglo sale de la posición 17).",
+      "Entidad: Nacido en el extranjero. Sexo: H.",
+      "Dígito verificador de módulo 10: debe ser 1; la CURP trae 1.",
+      "Resultado: la forma de la CURP es válida."
+    ],
+    "fundamento": [
+      "Instructivo Normativo para la Asignación de la Clave Única de Registro de Población (Secretaría de Gobernación, RENAPO): estructura y dígito verificador de módulo 10."
+    ],
+    "avisos": [],
+    "no_hace": [
+      "No consulta a RENAPO: una CURP bien formada puede no estar asignada o ser de otra persona."
+    ],
+    "fuente": [
+      {
+        "libreria": "rfc-mx",
+        "version": "0.1.0",
+        "commit": "b4440af6d183615ef9c10bf2cd34f116e43f81a8",
+        "repositorio": "https://github.com/Cumplida/rfc-mx"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}

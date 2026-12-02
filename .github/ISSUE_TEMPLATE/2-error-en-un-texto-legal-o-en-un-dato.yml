@@ -1,0 +1,39 @@
+name: Error en un texto legal o en un dato
+description: Una disposición, un precedente, una fecha, una tasa o un índice distintos de su publicación oficial.
+title: "[Texto legal o dato] "
+labels: ["texto legal o dato"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por reportarlo. Cada corrección se hace contra la publicación oficial, así que la liga es indispensable. No incluya datos personales ni de contribuyentes.
+  - type: input
+    id: referencia
+    attributes:
+      label: Disposición o dato
+      description: «CFF 12», «regla 2.1.6 de la RMF para 2026», «INPC de octubre de 2026», «2a./J. 93/2019 (10a.)»
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha consultada (AAAA-MM-DD)
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Qué está mal
+      options:
+        - El texto o el valor no coincide con la publicación oficial
+        - La vigencia, la versión o la fecha de publicación
+        - La cita o el fundamento
+        - Falta un dato que ya se publicó
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Detalle y publicación oficial
+      description: Lo que dice el repositorio, lo que dice la publicación oficial y su liga (DOF, SAT, INEGI, Semanario Judicial, TFJA, PRODECON).
+    validations:
+      required: true

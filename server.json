@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.cumplida/herramientas-fiscales",
+  "title": "Herramientas fiscales de Cumplida",
+  "description": "Cálculos fiscales de México: RFC, plazos, recargos, CFDI, 69-B, ISR de sueldos, finiquito y tarifas.",
+  "version": "0.1.0",
+  "websiteUrl": "https://cumplida.com/herramientas",
+  "repository": {
+    "url": "https://github.com/Cumplida/herramientas-fiscales-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://cumplida.com/brand/icono-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    { "src": "https://cumplida.com/icon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "herramientas-fiscales-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

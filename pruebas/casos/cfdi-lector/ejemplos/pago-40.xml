@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI DE EJEMPLO INVENTADO por Cumplida para pruebas: recibo electrónico de pago (Pagos 2.0) que paga la primera
+     parcialidad de ingreso-40-honorarios.xml y liquida otra factura. No es un comprobante real: los RFC tienen fechas
+     imposibles (mes 13), los UUID son inventados y el sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:pago20="http://www.sat.gob.mx/Pagos20"
+  xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="4.0" Serie="P" Folio="3" Fecha="2026-02-21T10:00:00"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="P" Exportacion="01" LugarExpedicion="44100">
+  <cfdi:Emisor Rfc="PROF991331AB3" Nombre="PROFESIONISTA DE EJEMPLO" RegimenFiscal="612"/>
+  <cfdi:Receptor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" DomicilioFiscalReceptor="45010"
+    RegimenFiscalReceptor="601" UsoCFDI="CP01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111506" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago" ValorUnitario="0"
+      Importe="0" ObjetoImp="01"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <pago20:Pagos Version="2.0">
+      <pago20:Totales TotalRetencionesIVA="1118.88" TotalRetencionesISR="1048.95" TotalTrasladosBaseIVA16="15489.51"
+        TotalTrasladosImpuestoIVA16="2478.32" MontoTotalPagos="15800.00"/>
+      <pago20:Pago FechaPago="2026-02-20T12:00:00" FormaDePagoP="03" MonedaP="MXN" TipoCambioP="1" Monto="15800.00"
+        NumOperacion="TRANSFERENCIA-EJEMPLO-001">
+        <pago20:DoctoRelacionado IdDocumento="00000000-0000-4000-8000-000000000002" Serie="H" Folio="7" MonedaDR="MXN"
+          EquivalenciaDR="1" NumParcialidad="1" ImpSaldoAnt="19066.66" ImpPagado="10000.00" ImpSaldoInsoluto="9066.66"
+          ObjetoImpDR="02">
+          <pago20:ImpuestosDR>
+            <pago20:RetencionesDR>
+              <pago20:RetencionDR BaseDR="10489.51" ImpuestoDR="001" TipoFactorDR="Tasa" TasaOCuotaDR="0.100000" ImporteDR="1048.95"/>
+              <pago20:RetencionDR BaseDR="10489.51" ImpuestoDR="002" TipoFactorDR="Tasa" TasaOCuotaDR="0.106667" ImporteDR="1118.88"/>
+            </pago20:RetencionesDR>
+            <pago20:TrasladosDR>
+              <pago20:TrasladoDR BaseDR="10489.51" ImpuestoDR="002" TipoFactorDR="Tasa" TasaOCuotaDR="0.160000" ImporteDR="1678.32"/>
+            </pago20:TrasladosDR>
+          </pago20:ImpuestosDR>
+        </pago20:DoctoRelacionado>
+        <pago20:DoctoRelacionado IdDocumento="00000000-0000-4000-8000-000000000005" Serie="H" Folio="5" MonedaDR="MXN"
+          EquivalenciaDR="1" NumParcialidad="2" ImpSaldoAnt="5800.00" ImpPagado="5800.00" ImpSaldoInsoluto="0.00"
+          ObjetoImpDR="02">
+          <pago20:ImpuestosDR>
+            <pago20:TrasladosDR>
+              <pago20:TrasladoDR BaseDR="5000.00" ImpuestoDR="002" TipoFactorDR="Tasa" TasaOCuotaDR="0.160000" ImporteDR="800.00"/>
+            </pago20:TrasladosDR>
+          </pago20:ImpuestosDR>
+        </pago20:DoctoRelacionado>
+        <pago20:ImpuestosP>
+          <pago20:RetencionesP>
+            <pago20:RetencionP ImpuestoP="001" ImporteP="1048.95"/>
+            <pago20:RetencionP ImpuestoP="002" ImporteP="1118.88"/>
+          </pago20:RetencionesP>
+          <pago20:TrasladosP>
+            <pago20:TrasladoP BaseP="15489.51" ImpuestoP="002" TipoFactorP="Tasa" TasaOCuotaP="0.160000" ImporteP="2478.32"/>
+          </pago20:TrasladosP>
+        </pago20:ImpuestosP>
+      </pago20:Pago>
+    </pago20:Pagos>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000006"
+      FechaTimbrado="2026-02-21T10:01:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

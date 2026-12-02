@@ -1,0 +1,180 @@
+{
+  "herramienta": "leer_cfdi",
+  "argumentos": {
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><cfdi:Comprobante … (ejemplos/ingreso-40-honorarios.xml de cfdi-lector)"
+  },
+  "respuesta": {
+    "resultado": {
+      "ok": true,
+      "version": "4.0",
+      "tipoDeComprobante": "I",
+      "serie": "H",
+      "folio": "7",
+      "fecha": "2026-02-03T09:00:00",
+      "formaPago": "99",
+      "metodoPago": "PPD",
+      "condicionesDePago": null,
+      "moneda": "MXN",
+      "tipoCambio": null,
+      "exportacion": "01",
+      "lugarExpedicion": "44100",
+      "noCertificado": "00000000000000000000",
+      "subTotal": 20000,
+      "descuento": null,
+      "total": 19066.66,
+      "informacionGlobal": null,
+      "emisor": {
+        "rfc": "PROF991331AB3",
+        "nombre": "PROFESIONISTA DE EJEMPLO",
+        "regimenFiscal": "612",
+        "facAtrAdquirente": null
+      },
+      "receptor": {
+        "rfc": "EMP991331AB1",
+        "nombre": "EMPRESA DE EJEMPLO",
+        "usoCFDI": "G03",
+        "regimenFiscalReceptor": "601",
+        "domicilioFiscalReceptor": "45010",
+        "residenciaFiscal": null,
+        "numRegIdTrib": null
+      },
+      "relacionados": [],
+      "conceptos": [
+        {
+          "claveProdServ": "84111500",
+          "noIdentificacion": null,
+          "cantidad": 1,
+          "claveUnidad": "E48",
+          "unidad": "Servicio",
+          "descripcion": "Honorarios por servicios contables de ejemplo, febrero",
+          "valorUnitario": 20000,
+          "importe": 20000,
+          "descuento": null,
+          "objetoImp": "02",
+          "traslados": [
+            {
+              "base": 20000,
+              "impuesto": "002",
+              "tipoFactor": "Tasa",
+              "tasaOCuota": 0.16,
+              "importe": 3200
+            }
+          ],
+          "retenciones": [
+            {
+              "base": 20000,
+              "impuesto": "001",
+              "tipoFactor": "Tasa",
+              "tasaOCuota": 0.1,
+              "importe": 2000
+            },
+            {
+              "base": 20000,
+              "impuesto": "002",
+              "tipoFactor": "Tasa",
+              "tasaOCuota": 0.106667,
+              "importe": 2133.34
+            }
+          ],
+          "cuentaPredial": [],
+          "informacionAduanera": [],
+          "aCuentaTerceros": null
+        }
+      ],
+      "impuestos": {
+        "totalTrasladados": 3200,
+        "totalRetenidos": 4133.34,
+        "traslados": [
+          {
+            "base": 20000,
+            "impuesto": "002",
+            "tipoFactor": "Tasa",
+            "tasaOCuota": 0.16,
+            "importe": 3200
+          }
+        ],
+        "retenciones": [
+          {
+            "impuesto": "001",
+            "importe": 2000
+          },
+          {
+            "impuesto": "002",
+            "importe": 2133.34
+          }
+        ]
+      },
+      "timbre": {
+        "version": "1.1",
+        "uuid": "00000000-0000-4000-8000-000000000002",
+        "fechaTimbrado": "2026-02-03T09:01:00",
+        "rfcProvCertif": "PAC991331AA1",
+        "noCertificadoSAT": "00000000000000000000"
+      },
+      "pagos": null,
+      "nomina": null,
+      "impuestosLocales": null,
+      "complementos": [
+        "TimbreFiscalDigital"
+      ],
+      "addenda": false,
+      "resumen": {
+        "ivaTrasladado": 3200,
+        "ivaPorTasa": {
+          "16": {
+            "base": 20000,
+            "importe": 3200
+          }
+        },
+        "ivaExentoBase": null,
+        "iepsTrasladado": 0,
+        "isrRetenido": 2000,
+        "ivaRetenido": 2133.34,
+        "iepsRetenido": 0,
+        "impuestosLocalesTrasladados": 0,
+        "impuestosLocalesRetenidos": 0,
+        "totalTrasladados": 3200,
+        "totalRetenidos": 4133.34
+      },
+      "avisos": [],
+      "descripciones": {
+        "tipoDeComprobante": "I Ingreso",
+        "formaPago": "99 Por definir",
+        "metodoPago": "PPD Pago en parcialidades o diferido",
+        "usoCFDI": "G03 Gastos en general",
+        "regimenFiscalEmisor": "612 Personas Físicas con Actividades Empresariales y Profesionales",
+        "regimenFiscalReceptor": "601 General de Ley Personas Morales"
+      }
+    },
+    "procedimiento": [
+      "Se leyó un CFDI 4.0, tipo I Ingreso, del 2026-02-03T09:00:00, sin expandir entidades ni declaraciones DOCTYPE.",
+      "Emisor: PROF991331AB3 PROFESIONISTA DE EJEMPLO (régimen 612 Personas Físicas con Actividades Empresariales y Profesionales). Receptor: EMP991331AB1 EMPRESA DE EJEMPLO (uso G03 Gastos en general).",
+      "Importes: subtotal 20,000.00, descuento —, total 19,066.66 MXN; 1 conceptos.",
+      "Resumen de impuestos: IVA trasladado 3,200.00, ISR retenido 2,000.00, IVA retenido 2,133.34, IEPS trasladado 0.00, impuestos locales trasladados 0.00 y retenidos 0.00.",
+      "Timbre: UUID 00000000-0000-4000-8000-000000000002, timbrado el 2026-02-03T09:01:00 por el PAC PAC991331AA1.",
+      "Complementos: TimbreFiscalDigital.",
+      "Sin avisos de lectura."
+    ],
+    "fundamento": [
+      "CFF, artículo 29, texto vigente desde el 1 de enero de 2022 (DOF del 12 de noviembre de 2021): obligación de expedir el CFDI con los complementos y especificaciones que publica el SAT.",
+      "CFF, artículo 29-A, texto vigente desde el 1 de enero de 2026 (DOF del 7 de noviembre de 2025): requisitos del comprobante, asentados con los catálogos del SAT.",
+      "Anexo 20 de la RMF y esquemas XSD del SAT (CFDI 4.0 y 3.3, Timbre Fiscal Digital 1.1, Pagos 1.0 y 2.0, Nómina 1.2, impuestos locales y catCFDI), revisados el 1 de diciembre de 2026."
+    ],
+    "avisos": [],
+    "no_hace": [
+      "No valida el sello digital, la cadena original ni el certificado.",
+      "No consulta al SAT si el CFDI está vigente o cancelado.",
+      "No valida contra el esquema XSD ni las reglas de negocio del Anexo 20 (por ejemplo, forma de pago 99 con método PPD).",
+      "No decide si el gasto es deducible ni si el IVA es acreditable."
+    ],
+    "fuente": [
+      {
+        "libreria": "cfdi-lector",
+        "version": "0.1.0",
+        "commit": "0bcee5b01004a3048f0756a2a01b83d15f12dafe",
+        "repositorio": "https://github.com/Cumplida/cfdi-lector"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}

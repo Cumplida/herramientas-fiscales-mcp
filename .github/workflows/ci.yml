@@ -1,0 +1,49 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Cliente MCP por stdio (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Copias íntegras de las librerías
+        run: node herramientas/librerias.mjs --integridad
+      - name: Pruebas (arranca el servidor, lista y llama cada herramienta)
+        run: node --test
+      - name: Prueba con red de consultar_69b
+        env:
+          PROBAR_RED: "1"
+        run: node --test pruebas/red.test.mjs
+      - name: Arranca como paquete, desde un directorio limpio
+        run: |
+          npm pack --silent
+          cd "$(mktemp -d)"
+          npx --yes "$GITHUB_WORKSPACE"/herramientas-fiscales-mcp-*.tgz --version
+
+  librerias:
+    name: Copias al día con cada librería
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node herramientas/librerias.mjs --revisar

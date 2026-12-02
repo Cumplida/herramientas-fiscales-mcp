@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI DE EJEMPLO INVENTADO por Cumplida para pruebas: comprobante de traslado de mercancía propia. No es un
+     comprobante real: el RFC tiene una fecha imposible (mes 13), el UUID es inventado y el sello y el certificado son
+     texto falso. Un traslado real con transporte lleva además el complemento Carta Porte. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="4.0" Serie="T" Folio="12" Fecha="2026-04-02T07:15:00"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="T" Exportacion="01" LugarExpedicion="45010">
+  <cfdi:Emisor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" DomicilioFiscalReceptor="45010"
+    RegimenFiscalReceptor="601" UsoCFDI="S01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="43211500" NoIdentificacion="EQ-0042" Cantidad="5" ClaveUnidad="H87" Unidad="Pieza"
+      Descripcion="Computadoras portátiles de ejemplo, de la bodega a la sucursal" ValorUnitario="0" Importe="0"
+      ObjetoImp="01"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000010"
+      FechaTimbrado="2026-04-02T07:16:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

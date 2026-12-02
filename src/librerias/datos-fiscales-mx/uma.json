@@ -1,0 +1,40 @@
+{
+  "titulo": "Unidad de Medida y Actualización (UMA)",
+  "descripcion": "Valor diario, mensual y anual de la UMA que publica el INEGI en el DOF. El valor de un año rige del 1 de febrero de ese año al 31 de enero del siguiente; en enero sigue el del año anterior. Mensual = diario × 30.4; anual = mensual × 12.",
+  "fundamento": "Constitución, artículo 26, apartado B, último párrafo; Ley para Determinar el Valor de la UMA, artículos 4 y 5",
+  "fecha_de_consulta": "2026-12-01",
+  "licencia": "CC BY 4.0 — cite «Cumplida, datos-fiscales-mx» y la fuente oficial",
+  "por_publicarse": [
+    {
+      "que": "UMA 2027 (rige desde el 1 de febrero de 2027)",
+      "donde": "Diario Oficial de la Federación, publicación del INEGI",
+      "cuando": "Dentro de los primeros diez días de enero de 2027 (Ley para Determinar el Valor de la UMA, artículo 5). Hasta el 31 de enero de 2027 rige la UMA 2026."
+    }
+  ],
+  "registros": [
+    {
+      "anio": 2025,
+      "vigente_desde": "2025-02-01",
+      "vigente_hasta": "2026-01-31",
+      "diario_mxn": "113.14",
+      "mensual_mxn": "3439.46",
+      "anual_mxn": "41273.52",
+      "codigo_dof": "5746930",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5746930&fecha=10/01/2025",
+      "fecha_de_publicacion": "2025-01-10",
+      "fuente": "INEGI, Unidad de Medida y Actualización, publicada en el Diario Oficial de la Federación"
+    },
+    {
+      "anio": 2026,
+      "vigente_desde": "2026-02-01",
+      "vigente_hasta": "2027-01-31",
+      "diario_mxn": "117.31",
+      "mensual_mxn": "3566.22",
+      "anual_mxn": "42794.64",
+      "codigo_dof": "5778072",
+      "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778072&fecha=09/01/2026",
+      "fecha_de_publicacion": "2026-01-09",
+      "fuente": "INEGI, Unidad de Medida y Actualización, publicada en el Diario Oficial de la Federación"
+    }
+  ]
+}

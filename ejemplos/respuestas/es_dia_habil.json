@@ -1,0 +1,46 @@
+{
+  "herramienta": "es_dia_habil",
+  "argumentos": {
+    "fecha": "2026-04-02"
+  },
+  "respuesta": {
+    "resultado": {
+      "fecha": "2026-04-02",
+      "diaDeLaSemana": "jueves",
+      "habil": false,
+      "motivos": [
+        {
+          "tipo": "inhabil_sat",
+          "descripcion": "Días inhábiles para el SAT: 2 y 3 de abril de 2026",
+          "fundamento": "RMF para 2026, regla 2.1.6, fracción II (DOF del 2025-12-28)",
+          "fuente": "https://dof.gob.mx/nota_to_doc.php?codnota=5777217"
+        }
+      ],
+      "avisos": []
+    },
+    "procedimiento": [
+      "jueves 2 de abril de 2026, modo «tramite».",
+      "No es hábil: Días inhábiles para el SAT: 2 y 3 de abril de 2026 (RMF para 2026, regla 2.1.6, fracción II (DOF del 2025-12-28))."
+    ],
+    "fundamento": [
+      "CFF, artículo 12, texto vigente desde el 1 de enero de 2022 (DOF del 12 de noviembre de 2021): primer párrafo (sábados, domingos y días de descanso), segundo párrafo (vacaciones generales de las autoridades fiscales, salvo para declarar y pagar), cuarto párrafo (plazos por mes o año) y quinto párrafo (prórroga al siguiente día hábil).",
+      "RMF, regla 2.1.6 de cada año: días inhábiles y vacaciones generales del SAT (la versión más reciente en los datos es la de la Cuarta Resolución de Modificaciones a la RMF para 2026, DOF del 30 de octubre de 2026).",
+      "RMF para 2026, regla 2.1.6, fracción II (DOF del 2025-12-28)"
+    ],
+    "avisos": [],
+    "no_hace": [
+      "No sabe de días inhábiles que el SAT todavía no publica ni de los de una autoridad local o un tribunal: agréguelos en dias_inhabiles_adicionales.",
+      "Los plazos ante tribunales (por ejemplo, el juicio ante el TFJA) y los de otras leyes pueden contarse con otras reglas; esta herramienta aplica el artículo 12 del CFF.",
+      "No decide desde cuándo corre un plazo ni cuántos días da la ley: eso lo dice la disposición que lo fija (consúltela en la biblioteca)."
+    ],
+    "fuente": [
+      {
+        "libreria": "dias-habiles-fiscales",
+        "version": "0.1.0",
+        "commit": "59eebefc9e2a64fc34887a2cb14b849f3400598e",
+        "repositorio": "https://github.com/Cumplida/dias-habiles-fiscales"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}

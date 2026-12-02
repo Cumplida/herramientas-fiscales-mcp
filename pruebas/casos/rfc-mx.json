@@ -1,0 +1,46 @@
+{
+  "descripcion": "Batería compartida: la corren las pruebas de JavaScript (js/test) y de Python (python/tests). Todos los RFC y CURP son genéricos del SAT o inventados (prefijo ZZZ / ZAZZ); cualquier parecido con uno real es coincidencia.",
+  "hoy": "2026-12-01",
+  "rfc": [
+    { "nombre": "Genérico nacional (público en general)", "entrada": "XAXX010101000", "valido": true, "tipo": "generico_nacional", "errores": [] },
+    { "nombre": "Genérico extranjero", "entrada": "XEXX010101000", "valido": true, "tipo": "generico_extranjero", "errores": [] },
+    { "nombre": "Genérico escrito en minúsculas y con guiones", "entrada": " xaxx-010101-000 ", "valido": true, "tipo": "generico_nacional", "errores": [], "rfc": "XAXX010101000", "advertencia_contiene": "Se quitaron espacios" },
+    { "nombre": "Persona moral inventada, válida", "entrada": "ZZZ991231AB2", "valido": true, "tipo": "moral", "errores": [], "digito_esperado": "2" },
+    { "nombre": "Persona física inventada, válida", "entrada": "ZZZZ991231AB4", "valido": true, "tipo": "fisica", "errores": [], "digito_esperado": "4" },
+    { "nombre": "Persona física con dígito verificador A", "entrada": "ZZZZ850615K2A", "valido": true, "tipo": "fisica", "errores": [], "digito_esperado": "A" },
+    { "nombre": "Persona física con & y nacida el 29 de febrero de 2000", "entrada": "ZZZ&000229X92", "valido": true, "tipo": "fisica", "errores": [], "digito_esperado": "2" },
+    { "nombre": "Dígito verificador equivocado", "entrada": "ZZZ991231AB3", "valido": false, "tipo": "moral", "errores": ["DIGITO_VERIFICADOR"], "digito_esperado": "2", "mensaje": "El dígito verificador no coincide: con los primeros 11 caracteres debería ser «2» y dice «3». Casi siempre es un error de captura en alguna posición." },
+    { "nombre": "Último carácter que no puede ser dígito verificador", "entrada": "ZZZ991231ABB", "valido": false, "tipo": "moral", "errores": ["DIGITO_VERIFICADOR"] },
+    { "nombre": "29 de febrero de un año no bisiesto", "entrada": "ZZZZ010229AB1", "valido": false, "tipo": "fisica", "errores": ["FECHA"], "mensaje": "La fecha de nacimiento no es válida. El 29 de febrero del año «01» no existe: ese año no fue bisiesto." },
+    { "nombre": "Mes 13", "entrada": "ZZZ991331AB2", "valido": false, "tipo": "moral", "errores": ["FECHA"], "mensaje": "La fecha de constitución no es válida. El mes «13» no existe (debe ir de 01 a 12)." },
+    { "nombre": "31 de abril", "entrada": "ZZZ990431AB2", "valido": false, "tipo": "moral", "errores": ["FECHA"], "mensaje": "La fecha de constitución no es válida. El 31 de abril no existe." },
+    { "nombre": "Le falta un carácter", "entrada": "ZZZ99123AB2", "valido": false, "tipo": null, "errores": ["LONGITUD"], "mensaje": "Tiene 11 caracteres. El de una persona moral tiene 12 y el de una persona física, 13." },
+    { "nombre": "Vacío", "entrada": "", "valido": false, "tipo": null, "errores": ["VACIO"] },
+    { "nombre": "Carácter no permitido", "entrada": "ZZZ99123!AB2", "valido": false, "tipo": null, "errores": ["CARACTERES"], "mensaje": "Tiene caracteres que un RFC no usa: «!» (posición 9). Sólo van letras, números, Ñ y &." },
+    { "nombre": "Número donde va una letra", "entrada": "ZZ1991231AB2", "valido": false, "tipo": "moral", "errores": ["ESTRUCTURA"] },
+    { "nombre": "Letra dentro de la fecha", "entrada": "ZZZ99I231AB2", "valido": false, "tipo": "moral", "errores": ["ESTRUCTURA"] },
+    { "nombre": "Homoclave con O: válido, con advertencia", "entrada": "ZZZ991231OB1", "valido": true, "tipo": "moral", "errores": [], "advertencia_contiene": "«0» o una «O»" },
+    { "nombre": "Palabra que el SAT no asigna: válido, con advertencia", "entrada": "BUEI991231AB8", "valido": true, "tipo": "fisica", "errores": [], "advertencia_contiene": "no asigna" },
+    { "nombre": "Parece genérico pero no lo es", "entrada": "XAXX010101001", "valido": false, "tipo": "fisica", "errores": ["DIGITO_VERIFICADOR"], "digito_esperado": "4" }
+  ],
+  "curp": [
+    { "nombre": "Inventada, nacido en el extranjero en 1980", "entrada": "ZAZZ800101HNEZZZ01", "valido": true, "errores": [], "fecha_de_nacimiento": "1980-01-01", "sexo": "H", "entidad": "Nacido en el extranjero" },
+    { "nombre": "Inventada, nacida en 2005 (letra en la posición 17)", "entrada": "ZAZZ050505MDFZZZA2", "valido": true, "errores": [], "fecha_de_nacimiento": "2005-05-05", "sexo": "M", "entidad": "Ciudad de México" },
+    { "nombre": "Inventada, con espacios y minúsculas", "entrada": "zazz 800101 hnezzz 01", "valido": true, "errores": [], "fecha_de_nacimiento": "1980-01-01", "advertencia_contiene": "Se quitaron espacios" },
+    { "nombre": "Sexo X: válida, con advertencia", "entrada": "ZAZZ800101XJCZZZ05", "valido": true, "errores": [], "sexo": "X", "entidad": "Jalisco", "advertencia_contiene": "poco común" },
+    { "nombre": "Dígito verificador equivocado", "entrada": "ZAZZ800101HNEZZZ02", "valido": false, "errores": ["DIGITO_VERIFICADOR"], "digito_esperado": "1", "mensaje": "El dígito verificador no coincide: con los primeros 17 caracteres debería ser «1» y dice «2». Casi siempre es un error de captura en alguna posición." },
+    { "nombre": "30 de febrero", "entrada": "ZAZZ800230HNEZZZ09", "valido": false, "errores": ["FECHA"], "mensaje": "La fecha de nacimiento no es válida. El 30 de febrero no existe." },
+    { "nombre": "Nacimiento en el futuro (2099)", "entrada": "ZAZZ990101HNEZZZA0", "valido": false, "errores": ["FECHA"] },
+    { "nombre": "Entidad que no existe", "entrada": "ZAZZ800101HXXZZZ01", "valido": false, "errores": ["ESTRUCTURA"] },
+    { "nombre": "Segunda posición no es vocal", "entrada": "ZBZZ800101HNEZZZ01", "valido": false, "errores": ["ESTRUCTURA"], "mensaje": "La posición 2 debe ser una vocal o X (primera vocal interna del primer apellido); dice «B»." },
+    { "nombre": "Sexo inválido", "entrada": "ZAZZ800101JNEZZZ01", "valido": false, "errores": ["ESTRUCTURA"] },
+    { "nombre": "Vocal donde van consonantes", "entrada": "ZAZZ800101HNEZAZ01", "valido": false, "errores": ["ESTRUCTURA"] },
+    { "nombre": "Le falta un carácter", "entrada": "ZAZZ800101HNEZZZ0", "valido": false, "errores": ["LONGITUD"] },
+    { "nombre": "Con Ñ (la CURP la escribe como X)", "entrada": "ZAÑZ800101HNEZZZ01", "valido": false, "errores": ["CARACTERES"] }
+  ],
+  "lista": {
+    "entrada": "XAXX010101000\nZZZ991231AB3\n\nZAZZ800101HNEZZZ01; ZZZ99123AB2",
+    "clases": ["rfc", "rfc", "curp", "rfc"],
+    "validos": [true, false, true, false]
+  }
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI DE EJEMPLO INVENTADO por Cumplida para pruebas. No es un comprobante real: los RFC tienen fechas imposibles
+     (mes 13), el UUID es inventado y el sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="4.0" Serie="H" Folio="7" Fecha="2026-02-03T09:00:00" FormaPago="99" MetodoPago="PPD"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="20000.00" Moneda="MXN" Total="19066.66" TipoDeComprobante="I" Exportacion="01" LugarExpedicion="44100">
+  <cfdi:Emisor Rfc="PROF991331AB3" Nombre="PROFESIONISTA DE EJEMPLO" RegimenFiscal="612"/>
+  <cfdi:Receptor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" DomicilioFiscalReceptor="45010"
+    RegimenFiscalReceptor="601" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111500" Cantidad="1" ClaveUnidad="E48" Unidad="Servicio"
+      Descripcion="Honorarios por servicios contables de ejemplo, febrero" ValorUnitario="20000.00" Importe="20000.00"
+      ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="20000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="3200.00"/>
+        </cfdi:Traslados>
+        <cfdi:Retenciones>
+          <cfdi:Retencion Base="20000.00" Impuesto="001" TipoFactor="Tasa" TasaOCuota="0.100000" Importe="2000.00"/>
+          <cfdi:Retencion Base="20000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.106667" Importe="2133.34"/>
+        </cfdi:Retenciones>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosRetenidos="4133.34" TotalImpuestosTrasladados="3200.00">
+    <cfdi:Retenciones>
+      <cfdi:Retencion Impuesto="001" Importe="2000.00"/>
+      <cfdi:Retencion Impuesto="002" Importe="2133.34"/>
+    </cfdi:Retenciones>
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="20000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="3200.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000002"
+      FechaTimbrado="2026-02-03T09:01:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

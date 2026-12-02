@@ -1,0 +1,226 @@
+{
+  "_nota": "La escribe herramientas/librerias.mjs --actualizar. No se edita a mano.",
+  "fecha": "2026-12-02",
+  "librerias": [
+    {
+      "repo": "rfc-mx",
+      "url": "https://github.com/Cumplida/rfc-mx",
+      "version": "0.1.0",
+      "commit": "b4440af6d183615ef9c10bf2cd34f116e43f81a8",
+      "archivos": {
+        "src/librerias/rfc-mx/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "b56a8f296474b605926612d7aefbe3186009a1067b50e39d202f4c56c4510bc7"
+        },
+        "pruebas/casos/rfc-mx.json": {
+          "origen": "casos.json",
+          "sha256": "745f2b06d743f4444cde772da5e3ecc0405cdfc060034b126e2112641ee42038"
+        }
+      }
+    },
+    {
+      "repo": "dias-habiles-fiscales",
+      "url": "https://github.com/Cumplida/dias-habiles-fiscales",
+      "version": "0.1.0",
+      "commit": "59eebefc9e2a64fc34887a2cb14b849f3400598e",
+      "archivos": {
+        "src/librerias/dias-habiles-fiscales/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "ddd3c8a479d90e0d742c0ef44ce653df53144f5a9412c1c91a1de3f7fef1b765"
+        },
+        "src/librerias/dias-habiles-fiscales/datos.js": {
+          "origen": "js/src/datos.js",
+          "sha256": "30e761bc010ea19c02f739107a2349f4367798cc38f15c7774552730706a1047"
+        },
+        "pruebas/casos/dias-habiles-fiscales.json": {
+          "origen": "casos.json",
+          "sha256": "53d01cffd30d05faa485b86c649ec1d852db31a4329fb02556d9e1047ad52cae"
+        }
+      }
+    },
+    {
+      "repo": "recargos-y-actualizacion",
+      "url": "https://github.com/Cumplida/recargos-y-actualizacion",
+      "version": "0.1.0",
+      "commit": "ba6a70a18e6b68b6ddbdc562cdb0b2e0352a2902",
+      "archivos": {
+        "src/librerias/recargos-y-actualizacion/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "b84ebd5de86763c16e3ad4397faa08251fd963a2a4fac67a86e8e276aead324b"
+        },
+        "src/librerias/recargos-y-actualizacion/datos.js": {
+          "origen": "js/src/datos.js",
+          "sha256": "362fa3bdc5d597eb852b99315fd73dae1dc6512c7530ec95b05426e8c9b6ffea"
+        },
+        "pruebas/casos/recargos-y-actualizacion.json": {
+          "origen": "casos.json",
+          "sha256": "628d1ddbb7876e98ec03c3cb197fa7353d8b31e1761cc2620237f1041c3e330c"
+        }
+      }
+    },
+    {
+      "repo": "cfdi-lector",
+      "url": "https://github.com/Cumplida/cfdi-lector",
+      "version": "0.1.0",
+      "commit": "0bcee5b01004a3048f0756a2a01b83d15f12dafe",
+      "archivos": {
+        "src/librerias/cfdi-lector/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "3adff72afa014f802728245bfe8461514d7ae794894ac0c51c6887477804b92f"
+        },
+        "pruebas/casos/cfdi-lector.json": {
+          "origen": "casos.json",
+          "sha256": "cd072b020f01f3a6573c0277ee64d101585289c89c39891edaf45b92c48ccf6a"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/egreso-40.xml": {
+          "origen": "ejemplos/egreso-40.xml",
+          "sha256": "4fea066aac5622c147d450233b6932465dd427f57e4ad9cc0c2a1aa43eb7fe93"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/ingreso-33.xml": {
+          "origen": "ejemplos/ingreso-33.xml",
+          "sha256": "170a886263e6446f3023f9500463f55b818b208e676e9aeb3009839d5e718282"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/ingreso-40-honorarios.xml": {
+          "origen": "ejemplos/ingreso-40-honorarios.xml",
+          "sha256": "56326aee224b7953d68c1f810d064c65c1ee1b619ead83a8e7ee163b1e620776"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/ingreso-40-hospedaje.xml": {
+          "origen": "ejemplos/ingreso-40-hospedaje.xml",
+          "sha256": "a3ab436b4e6724fe1f0de9276986242c10d66e62dc7079ef5a64a8fb5c2c6567"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/ingreso-40.xml": {
+          "origen": "ejemplos/ingreso-40.xml",
+          "sha256": "b164ef4db1af084c00d11597423e23557c819bbfa94fe88705702d8adb1bf381"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/nomina-40.xml": {
+          "origen": "ejemplos/nomina-40.xml",
+          "sha256": "675da8b01200a459133ec02e4bc2e9133621940f6e40db09dd905654c5ed6f30"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/pago-33.xml": {
+          "origen": "ejemplos/pago-33.xml",
+          "sha256": "f9f1b57a9fe729450c439a71b9bb61f3cc206b5a7cc367374c8a30df443048cd"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/pago-40.xml": {
+          "origen": "ejemplos/pago-40.xml",
+          "sha256": "38d44417f756609a00e806807d551adaf059e45f1855a7db3c795b42ba895b36"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/traslado-40.xml": {
+          "origen": "ejemplos/traslado-40.xml",
+          "sha256": "b32a05491d0f6e138c86d97a13ffe8346f8895e1b4825d3e39b1b0cd2febe2f4"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/complemento-desconocido.xml": {
+          "origen": "ejemplos/raros/complemento-desconocido.xml",
+          "sha256": "42bca86cc81d3dc04f634bcb2c53265ed19210034fc170f763dd27e05a5915c8"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/doctype-con-entidades.xml": {
+          "origen": "ejemplos/raros/doctype-con-entidades.xml",
+          "sha256": "e16e7c45e5459495984541c2174b438ab81e1cda85e02c4f17ba5866fd5c6551"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/espacio-de-nombres-3-en-4.xml": {
+          "origen": "ejemplos/raros/espacio-de-nombres-3-en-4.xml",
+          "sha256": "61786626bd285160f53e1818d77594c663597e354ec291bfbda64e8d983948b0"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/latin1.xml": {
+          "origen": "ejemplos/raros/latin1.xml",
+          "sha256": "f1ae67c30ed4d8e10c20a4ffa94a2cb068608152d64f7206d280facd77a5a60f"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/mal-formado.xml": {
+          "origen": "ejemplos/raros/mal-formado.xml",
+          "sha256": "7941ae240b7ab5cdb752c950e55272be82acde8b222f696f48cea8ce9a017f65"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/montos-con-comas.xml": {
+          "origen": "ejemplos/raros/montos-con-comas.xml",
+          "sha256": "0334e4a5e82d2d536d24f914a08d5d6fb8279f381d3a9c3734584be64d26e8e8"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/retenciones.xml": {
+          "origen": "ejemplos/raros/retenciones.xml",
+          "sha256": "6af7d11b4e587fb9a51ec8aaa2fd727a6766278389734554c60ae81e2afc98f1"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/sin-prefijo-con-bom.xml": {
+          "origen": "ejemplos/raros/sin-prefijo-con-bom.xml",
+          "sha256": "8b75a52b5c6690b6329def0b08c6811fb2068c13d52af6adcd15fe84346777ea"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/sin-timbre.xml": {
+          "origen": "ejemplos/raros/sin-timbre.xml",
+          "sha256": "00159522ed28fe9cc84de291860a798d5fdc2f41da67637f913c864830c80b85"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/total-no-cuadra.xml": {
+          "origen": "ejemplos/raros/total-no-cuadra.xml",
+          "sha256": "cc4ff1f62bee1d971c20cc84c0dfc52b4c392f9b637844e799a5a7fc3410550d"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/utf8-mal-declarado.xml": {
+          "origen": "ejemplos/raros/utf8-mal-declarado.xml",
+          "sha256": "fc7ea442e15aebd0a24d722d61fb857e7faea8114c7852a60eeded3d681f38b6"
+        },
+        "pruebas/casos/cfdi-lector/ejemplos/raros/vacio.xml": {
+          "origen": "ejemplos/raros/vacio.xml",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "repo": "listas-69b-mx",
+      "url": "https://github.com/Cumplida/listas-69b-mx",
+      "version": "0.1.0",
+      "commit": "10638d54933006f9f30e7cf4339994540131fb1c",
+      "archivos": {
+        "src/librerias/listas-69b-mx/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "6351a2b5907746798101a0bd2cb58879c5c105c45f5cfb900831c86609c50c41"
+        },
+        "pruebas/casos/listas-69b-mx.json": {
+          "origen": "casos.json",
+          "sha256": "e5e58f19ee48bdbd1929de5a24e95d326685a54f2fbc94b9f80c102699b2acc7"
+        }
+      }
+    },
+    {
+      "repo": "calculadoras-de-nomina-mx",
+      "url": "https://github.com/Cumplida/calculadoras-de-nomina-mx",
+      "version": "0.1.0",
+      "commit": "da2f6ce5d8a704ed7fda45ee27ff20b4c6c16e87",
+      "archivos": {
+        "src/librerias/calculadoras-de-nomina-mx/index.js": {
+          "origen": "js/src/index.js",
+          "sha256": "1c030c3a375df1d273aeaa83389a64b02c0e2608642570c96c1d96db63e39851"
+        },
+        "src/librerias/calculadoras-de-nomina-mx/datos.js": {
+          "origen": "js/src/datos.js",
+          "sha256": "55eabdce205c82f306600b50cbe5686ab52c6af19b7666eb8381508dec833475"
+        },
+        "pruebas/casos/calculadoras-de-nomina-mx.json": {
+          "origen": "casos.json",
+          "sha256": "4c4f9c0edcb98f049dbf35ade6b03aee2c000613969cdcfd77f0517c10b2ec5f"
+        }
+      }
+    },
+    {
+      "repo": "datos-fiscales-mx",
+      "url": "https://github.com/Cumplida/datos-fiscales-mx",
+      "version": "2026-12-01",
+      "commit": "bc61fabf4de52761fbfed1619c6b1611adf9fb60",
+      "archivos": {
+        "src/librerias/datos-fiscales-mx/uma.json": {
+          "origen": "datos/uma.json",
+          "sha256": "dc519c89b68cf0d8fae3346eb576713eb50b18c6a2e30da59f3e4dedc02fec5f"
+        },
+        "src/librerias/datos-fiscales-mx/salarios-minimos.json": {
+          "origen": "datos/salarios-minimos.json",
+          "sha256": "5760a865d503b010b11b658b64200b7385fc6fdf6978f9de56ccafe73f8495bf"
+        },
+        "src/librerias/datos-fiscales-mx/inpc-mensual.json": {
+          "origen": "datos/inpc-mensual.json",
+          "sha256": "361ab6ae985555d4eb3b557dca3c3130882593e4b5e118a0710fc67da9685da1"
+        },
+        "src/librerias/datos-fiscales-mx/tasas-de-recargos.json": {
+          "origen": "datos/tasas-de-recargos.json",
+          "sha256": "f29e3c97797156136497590205d9b4aaef92ae3fda46f8054ad1ab1d1a504eb1"
+        },
+        "src/librerias/datos-fiscales-mx/tarifas-isr.json": {
+          "origen": "datos/tarifas-isr.json",
+          "sha256": "60e9c6ea226b375b6e4be6f4ae6fa0fc5d3bc5f5af85313701275d8cc5b72cb8"
+        }
+      }
+    }
+  ]
+}

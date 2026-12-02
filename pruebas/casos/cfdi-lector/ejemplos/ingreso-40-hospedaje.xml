@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI DE EJEMPLO INVENTADO por Cumplida para pruebas: factura global al público en general con impuesto local
+     sobre hospedaje. No es un comprobante real: el RFC del emisor tiene una fecha imposible (mes 13), el UUID es
+     inventado y el sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  xmlns:implocal="http://www.sat.gob.mx/implocal"
+  Version="4.0" Serie="G" Folio="2026-03" Fecha="2026-03-31T20:00:00" FormaPago="01" MetodoPago="PUE"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="3000.00" Moneda="MXN" Total="3570.00" TipoDeComprobante="I" Exportacion="01" LugarExpedicion="48300">
+  <cfdi:InformacionGlobal Periodicidad="04" Meses="03" Año="2026"/>
+  <cfdi:Emisor Rfc="HOT991331AB4" Nombre="HOTEL DE EJEMPLO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="XAXX010101000" Nombre="PUBLICO EN GENERAL" DomicilioFiscalReceptor="48300"
+    RegimenFiscalReceptor="616" UsoCFDI="S01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" NoIdentificacion="NOCHES-MARZO" Cantidad="2" ClaveUnidad="ACT"
+      Descripcion="Venta" ValorUnitario="1500.00" Importe="3000.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="3000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="480.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="480.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="3000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="480.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <implocal:ImpuestosLocales version="1.0" TotaldeRetenciones="0.00" TotaldeTraslados="90.00">
+      <implocal:TrasladosLocales ImpLocTrasladado="ISH" TasadeTraslado="3.00" Importe="90.00"/>
+    </implocal:ImpuestosLocales>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000003"
+      FechaTimbrado="2026-03-31T20:05:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

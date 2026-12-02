@@ -1,0 +1,1281 @@
+{
+ "_nota": "Batería compartida por las versiones de JavaScript y de Python. Cada caso dice sus entradas y lo esperado. Los montos esperados se revisaron a mano con la tarifa del Anexo 8, el decreto del subsidio y la UMA (ver README, «Casos hechos a mano»). Datos inventados.",
+ "isr_sueldo": [
+  {
+   "nombre": "Mensual de 15,000 en noviembre: sin subsidio",
+   "entrada": {
+    "ingreso": 15000,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 11
+   },
+   "esperado": {
+    "renglon": 5,
+    "isr_tarifa": 1402.82,
+    "subsidio": 0.0,
+    "isr_a_retener": 1402.82,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Mensual de 10,000 en noviembre: con subsidio",
+   "entrada": {
+    "ingreso": 10000,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 11
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 729.02,
+    "subsidio": 535.65,
+    "isr_a_retener": 193.37,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Mensual de 8,000 en enero: subsidio de enero (15.59 % de la UMA 2025) mayor que el ISR",
+   "entrada": {
+    "ingreso": 8000,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 1
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 511.42,
+    "subsidio": 536.21,
+    "isr_a_retener": 0.0,
+    "subsidio_no_entregado": 24.79
+   }
+  },
+  {
+   "nombre": "Mensual exactamente en el tope del subsidio",
+   "entrada": {
+    "ingreso": 11492.66,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 6
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 891.42,
+    "subsidio": 535.65,
+    "isr_a_retener": 355.77,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Mensual un centavo arriba del tope del subsidio",
+   "entrada": {
+    "ingreso": 11492.67,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 6
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 891.42,
+    "subsidio": 0.0,
+    "isr_a_retener": 891.42,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Quincenal de 5,000",
+   "entrada": {
+    "ingreso": 5000,
+    "periodo": "quincenal",
+    "anio": 2026,
+    "mes": 11
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 366.91,
+    "subsidio": 264.3,
+    "isr_a_retener": 102.61,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Semanal de 2,000",
+   "entrada": {
+    "ingreso": 2000,
+    "periodo": "semanal",
+    "anio": 2026,
+    "mes": 6
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 134.96,
+    "subsidio": 123.34,
+    "isr_a_retener": 11.62,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Decenal de 3,500",
+   "entrada": {
+    "ingreso": 3500,
+    "periodo": "decenal",
+    "anio": 2026,
+    "mes": 9
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 262.74,
+    "subsidio": 176.2,
+    "isr_a_retener": 86.54,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Diario de 300",
+   "entrada": {
+    "ingreso": 300,
+    "periodo": "diario",
+    "anio": 2026,
+    "mes": 3
+   },
+   "esperado": {
+    "renglon": 3,
+    "isr_tarifa": 20.83,
+    "subsidio": 17.62,
+    "isr_a_retener": 3.21,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Mensual de 500,000: último renglón",
+   "entrada": {
+    "ingreso": 500000,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 12
+   },
+   "esperado": {
+    "renglon": 11,
+    "isr_tarifa": 159513.84,
+    "subsidio": 0.0,
+    "isr_a_retener": 159513.84,
+    "subsidio_no_entregado": 0.0
+   }
+  },
+  {
+   "nombre": "Sólo percibe el salario mínimo: no se retiene",
+   "entrada": {
+    "ingreso": 9451.2,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 4,
+    "solo_salario_minimo": true
+   },
+   "esperado": {
+    "renglon": null,
+    "isr_tarifa": 0.0,
+    "subsidio": 0.0,
+    "isr_a_retener": 0.0,
+    "subsidio_no_entregado": 0.0
+   }
+  }
+ ],
+ "aguinaldo": [
+  {
+   "nombre": "Quince días de 400, año completo, artículo 96",
+   "entrada": {
+    "salario_diario": 400,
+    "dias_trabajados": 365,
+    "dias_de_aguinaldo": 15,
+    "sueldo_mensual": 12000,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 6000.0,
+    "exento": 3519.3,
+    "gravado": 2480.7,
+    "isr": 366.29,
+    "tasa": null,
+    "neto": 5633.71
+   }
+  },
+  {
+   "nombre": "Quince días de 400, año completo, artículo 174 del Reglamento",
+   "entrada": {
+    "salario_diario": 400,
+    "dias_trabajados": 365,
+    "dias_de_aguinaldo": 15,
+    "sueldo_mensual": 12000,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "reglamento-174"
+   },
+   "esperado": {
+    "monto": 6000.0,
+    "exento": 3519.3,
+    "gravado": 2480.7,
+    "isr": 269.79,
+    "tasa": 10.8756,
+    "neto": 5730.21
+   }
+  },
+  {
+   "nombre": "Proporcional: 200 días de 300, todo exento",
+   "entrada": {
+    "salario_diario": 300,
+    "dias_trabajados": 200,
+    "dias_de_aguinaldo": 15,
+    "sueldo_mensual": 9000,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 2465.75,
+    "exento": 2465.75,
+    "gravado": 0.0,
+    "isr": 0.0,
+    "tasa": null,
+    "neto": 2465.75
+   }
+  },
+  {
+   "nombre": "Treinta días de 1,500, artículo 96",
+   "entrada": {
+    "salario_diario": 1500,
+    "dias_trabajados": 365,
+    "dias_de_aguinaldo": 30,
+    "sueldo_mensual": 45000,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 45000.0,
+    "exento": 3519.3,
+    "gravado": 41480.7,
+    "isr": 11748.47,
+    "tasa": null,
+    "neto": 33251.53
+   }
+  },
+  {
+   "nombre": "Treinta días de 1,500, artículo 174 del Reglamento",
+   "entrada": {
+    "salario_diario": 1500,
+    "dias_trabajados": 365,
+    "dias_de_aguinaldo": 30,
+    "sueldo_mensual": 45000,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "reglamento-174"
+   },
+   "esperado": {
+    "monto": 45000.0,
+    "exento": 3519.3,
+    "gravado": 41480.7,
+    "isr": 9756.31,
+    "tasa": 23.5201,
+    "neto": 35243.69
+   }
+  },
+  {
+   "nombre": "Sueldo bajo con subsidio: 15 días de 320",
+   "entrada": {
+    "salario_diario": 320,
+    "dias_trabajados": 365,
+    "dias_de_aguinaldo": 15,
+    "sueldo_mensual": 9600,
+    "anio": 2026,
+    "mes": 12,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 4800.0,
+    "exento": 3519.3,
+    "gravado": 1280.7,
+    "isr": 139.34,
+    "tasa": null,
+    "neto": 4660.66
+   }
+  }
+ ],
+ "prima_vacacional": [
+  {
+   "nombre": "Tres años, 400 diarios, 25 %: todo exento",
+   "entrada": {
+    "salario_diario": 400,
+    "anios_de_servicio": 3,
+    "porcentaje": 25,
+    "sueldo_mensual": 12000,
+    "anio": 2026,
+    "mes": 7,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 1600.0,
+    "exento": 1600.0,
+    "gravado": 0.0,
+    "isr": 0.0,
+    "tasa": null,
+    "neto": 1600.0,
+    "dias_de_vacaciones": 16.0
+   }
+  },
+  {
+   "nombre": "Doce años, 1,200 diarios, 50 %, artículo 96",
+   "entrada": {
+    "salario_diario": 1200,
+    "anios_de_servicio": 12,
+    "porcentaje": 50,
+    "sueldo_mensual": 36000,
+    "anio": 2026,
+    "mes": 8,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 14400.0,
+    "exento": 1759.65,
+    "gravado": 12640.35,
+    "isr": 2973.01,
+    "tasa": null,
+    "neto": 11426.99,
+    "dias_de_vacaciones": 24.0
+   }
+  },
+  {
+   "nombre": "Doce años, 1,200 diarios, 50 %, artículo 174 del Reglamento",
+   "entrada": {
+    "salario_diario": 1200,
+    "anios_de_servicio": 12,
+    "porcentaje": 50,
+    "sueldo_mensual": 36000,
+    "anio": 2026,
+    "mes": 8,
+    "metodo": "reglamento-174"
+   },
+   "esperado": {
+    "monto": 14400.0,
+    "exento": 1759.65,
+    "gravado": 12640.35,
+    "isr": 2973.06,
+    "tasa": 23.5204,
+    "neto": 11426.94,
+    "dias_de_vacaciones": 24.0
+   }
+  }
+ ],
+ "ptu": [
+  {
+   "nombre": "PTU de 8,000 con sueldo de 12,000, artículo 96",
+   "entrada": {
+    "monto": 8000,
+    "sueldo_mensual": 12000,
+    "anio": 2026,
+    "mes": 5,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 8000.0,
+    "exento": 1759.65,
+    "gravado": 6240.35,
+    "isr": 1061.17,
+    "tasa": null,
+    "neto": 6938.83
+   }
+  },
+  {
+   "nombre": "PTU de 8,000 con sueldo de 12,000, artículo 174 del Reglamento",
+   "entrada": {
+    "monto": 8000,
+    "sueldo_mensual": 12000,
+    "anio": 2026,
+    "mes": 5,
+    "metodo": "reglamento-174"
+   },
+   "esperado": {
+    "monto": 8000.0,
+    "exento": 1759.65,
+    "gravado": 6240.35,
+    "isr": 678.86,
+    "tasa": 10.8785,
+    "neto": 7321.14
+   }
+  },
+  {
+   "nombre": "PTU menor que 15 UMA: todo exento",
+   "entrada": {
+    "monto": 1500,
+    "sueldo_mensual": 10000,
+    "anio": 2026,
+    "mes": 5,
+    "metodo": "articulo-96"
+   },
+   "esperado": {
+    "monto": 1500.0,
+    "exento": 1500.0,
+    "gravado": 0.0,
+    "isr": 0.0,
+    "tasa": null,
+    "neto": 1500.0
+   }
+  }
+ ],
+ "finiquito": [
+  {
+   "nombre": "Liquidación completa: seis años y 260 días",
+   "entrada": {
+    "fecha_de_ingreso": "2020-03-16",
+    "fecha_de_baja": "2026-11-30",
+    "salario_diario": 500,
+    "salario_diario_integrado": 530,
+    "zona": "general",
+    "dias_de_salario_pendientes": 15,
+    "prima_de_antiguedad": true,
+    "tres_meses": true,
+    "veinte_dias_por_anio": true
+   },
+   "esperado": {
+    "antiguedad": {
+     "anios": 6,
+     "dias_desde_aniversario": 260,
+     "anios_con_fraccion": 6.7123,
+     "anios_para_exencion": 7
+    },
+    "conceptos": {
+     "salarios": [
+      7500.0,
+      0.0
+     ],
+     "aguinaldo": [
+      6863.01,
+      3519.3
+     ],
+     "vacaciones": [
+      7835.62,
+      0.0
+     ],
+     "prima_vacacional": [
+      1958.91,
+      1759.65
+     ],
+     "prima_de_antiguedad": [
+      42690.41,
+      42690.41
+     ],
+     "tres_meses": [
+      47700.0,
+      31214.89
+     ],
+     "veinte_dias": [
+      71150.68,
+      0.0
+     ]
+    },
+    "total": 185698.63,
+    "exento": 79184.25,
+    "isr_ordinario": 2144.12,
+    "isr_separacion": 8195.82,
+    "tasa_separacion": 9.3521,
+    "isr": 10339.94,
+    "neto": 175358.69
+   }
+  },
+  {
+   "nombre": "Finiquito sin separación: renuncia a los diez meses",
+   "entrada": {
+    "fecha_de_ingreso": "2026-01-05",
+    "fecha_de_baja": "2026-10-31",
+    "salario_diario": 350,
+    "dias_de_salario_pendientes": 0,
+    "dias_de_vacaciones_pendientes": 0
+   },
+   "esperado": {
+    "antiguedad": {
+     "anios": 0,
+     "dias_desde_aniversario": 300,
+     "anios_con_fraccion": 0.8219,
+     "anios_para_exencion": 1
+    },
+    "conceptos": {
+     "aguinaldo": [
+      4315.07,
+      3519.3
+     ],
+     "vacaciones": [
+      3452.05,
+      0.0
+     ],
+     "prima_vacacional": [
+      863.01,
+      863.01
+     ]
+    },
+    "total": 8630.13,
+    "exento": 4382.31,
+    "isr_ordinario": 0.0,
+    "isr_separacion": null,
+    "tasa_separacion": null,
+    "isr": 0.0,
+    "neto": 8630.13
+   }
+  },
+  {
+   "nombre": "Prima de antigüedad con tope de dos salarios mínimos y gravado menor que el último sueldo",
+   "entrada": {
+    "fecha_de_ingreso": "2010-02-01",
+    "fecha_de_baja": "2026-06-15",
+    "salario_diario": 900,
+    "salario_diario_integrado": 950,
+    "dias_de_vacaciones_pendientes": 4,
+    "aguinaldo_ya_pagado": false,
+    "prima_de_antiguedad": true,
+    "ultimo_sueldo_mensual": 27000
+   },
+   "esperado": {
+    "antiguedad": {
+     "anios": 16,
+     "dias_desde_aniversario": 135,
+     "anios_con_fraccion": 16.3699,
+     "anios_para_exencion": 16
+    },
+    "conceptos": {
+     "aguinaldo": [
+      6139.73,
+      3519.3
+     ],
+     "vacaciones": [
+      12254.79,
+      0.0
+     ],
+     "prima_vacacional": [
+      3063.7,
+      1759.65
+     ],
+     "prima_de_antiguedad": [
+      123771.88,
+      123771.88
+     ]
+    },
+    "total": 145230.1,
+    "exento": 129050.83,
+    "isr_ordinario": 1614.14,
+    "isr_separacion": 0.0,
+    "tasa_separacion": null,
+    "isr": 1614.14,
+    "neto": 143615.96
+   }
+  },
+  {
+   "nombre": "Frontera norte, cinco meses: fracción que no llega a seis meses",
+   "entrada": {
+    "fecha_de_ingreso": "2026-01-10",
+    "fecha_de_baja": "2026-06-09",
+    "salario_diario": 600,
+    "zona": "frontera",
+    "tres_meses": true,
+    "prima_de_antiguedad": true
+   },
+   "esperado": {
+    "antiguedad": {
+     "anios": 0,
+     "dias_desde_aniversario": 151,
+     "anios_con_fraccion": 0.4137,
+     "anios_para_exencion": 0
+    },
+    "conceptos": {
+     "aguinaldo": [
+      3723.29,
+      3519.3
+     ],
+     "vacaciones": [
+      2978.63,
+      0.0
+     ],
+     "prima_vacacional": [
+      744.66,
+      744.66
+     ],
+     "prima_de_antiguedad": [
+      2978.63,
+      0.0
+     ],
+     "tres_meses": [
+      54000.0,
+      0.0
+     ]
+    },
+    "total": 64425.21,
+    "exento": 4263.96,
+    "isr_ordinario": 0.0,
+    "isr_separacion": 6193.1,
+    "tasa_separacion": 10.8692,
+    "isr": 6193.1,
+    "neto": 58232.11
+   }
+  }
+ ],
+ "cuotas_imss": [
+  {
+   "nombre": "SBC de 500 en noviembre, prima media clase I",
+   "entrada": {
+    "sbc_diario": 500,
+    "prima_riesgo": "0.54355",
+    "anio": 2026,
+    "mes": 11
+   },
+   "esperado": {
+    "sbc": 500.0,
+    "dias": 30,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 4.01 UMA en adelante",
+    "total_patron": 3700.28,
+    "total_trabajador": 374.02,
+    "infonavit": 750.0,
+    "detalle": [
+     [
+      717.94,
+      0.0
+     ],
+     [
+      48.86,
+      17.77
+     ],
+     [
+      105.0,
+      37.5
+     ],
+     [
+      157.5,
+      56.25
+     ],
+     [
+      81.53,
+      0.0
+     ],
+     [
+      262.5,
+      93.75
+     ],
+     [
+      150.0,
+      0.0
+     ],
+     [
+      300.0,
+      0.0
+     ],
+     [
+      1126.95,
+      0.0
+     ],
+     [
+      0.0,
+      168.75
+     ],
+     [
+      750.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "Salario mínimo: el patrón paga la cuota obrera",
+   "entrada": {
+    "sbc_diario": 315.04,
+    "prima_riesgo": "0.54355",
+    "anio": 2026,
+    "mes": 6
+   },
+   "esperado": {
+    "sbc": 315.04,
+    "dias": 30,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 1.00 SM",
+    "total_patron": 2378.38,
+    "total_trabajador": 0.0,
+    "infonavit": 472.56,
+    "detalle": [
+     [
+      717.94,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      89.79,
+      0.0
+     ],
+     [
+      134.68,
+      0.0
+     ],
+     [
+      51.37,
+      0.0
+     ],
+     [
+      224.47,
+      0.0
+     ],
+     [
+      94.51,
+      0.0
+     ],
+     [
+      189.02,
+      0.0
+     ],
+     [
+      297.71,
+      0.0
+     ],
+     [
+      106.33,
+      0.0
+     ],
+     [
+      472.56,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "SBC menor que el mínimo: se cotiza con el mínimo",
+   "entrada": {
+    "sbc_diario": 250,
+    "prima_riesgo": "0.54355",
+    "anio": 2026,
+    "mes": 6
+   },
+   "esperado": {
+    "sbc": 315.04,
+    "dias": 30,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 1.00 SM",
+    "total_patron": 2378.38,
+    "total_trabajador": 0.0,
+    "infonavit": 472.56,
+    "detalle": [
+     [
+      717.94,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      89.79,
+      0.0
+     ],
+     [
+      134.68,
+      0.0
+     ],
+     [
+      51.37,
+      0.0
+     ],
+     [
+      224.47,
+      0.0
+     ],
+     [
+      94.51,
+      0.0
+     ],
+     [
+      189.02,
+      0.0
+     ],
+     [
+      297.71,
+      0.0
+     ],
+     [
+      106.33,
+      0.0
+     ],
+     [
+      472.56,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "SBC de 4,000: tope de 25 UMA",
+   "entrada": {
+    "sbc_diario": 4000,
+    "prima_riesgo": "2.59840",
+    "anio": 2026,
+    "mes": 10
+   },
+   "esperado": {
+    "sbc": 2932.75,
+    "dias": 31,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 4.01 UMA en adelante",
+    "total_patron": 21269.99,
+    "total_trabajador": 2479.26,
+    "infonavit": 4545.76,
+    "detalle": [
+     [
+      741.87,
+      0.0
+     ],
+     [
+      880.06,
+      320.02
+     ],
+     [
+      636.41,
+      227.29
+     ],
+     [
+      954.61,
+      340.93
+     ],
+     [
+      2362.34,
+      0.0
+     ],
+     [
+      1591.02,
+      568.22
+     ],
+     [
+      909.15,
+      0.0
+     ],
+     [
+      1818.31,
+      0.0
+     ],
+     [
+      6830.46,
+      0.0
+     ],
+     [
+      0.0,
+      1022.8
+     ],
+     [
+      4545.76,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "Enero de 2026: UMA 2025, 15 días",
+   "entrada": {
+    "sbc_diario": 400,
+    "dias": 15,
+    "prima_riesgo": "1.13065",
+    "anio": 2026,
+    "mes": 1
+   },
+   "esperado": {
+    "sbc": 400.0,
+    "dias": 15,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 3.51 a 4.00 UMA",
+    "total_patron": 1510.83,
+    "total_trabajador": 146.13,
+    "infonavit": 300.0,
+    "detalle": [
+     [
+      346.21,
+      0.0
+     ],
+     [
+      10.0,
+      3.63
+     ],
+     [
+      42.0,
+      15.0
+     ],
+     [
+      63.0,
+      22.5
+     ],
+     [
+      67.84,
+      0.0
+     ],
+     [
+      105.0,
+      37.5
+     ],
+     [
+      60.0,
+      0.0
+     ],
+     [
+      120.0,
+      0.0
+     ],
+     [
+      396.78,
+      0.0
+     ],
+     [
+      0.0,
+      67.5
+     ],
+     [
+      300.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "SBC de 330: rango de 2.51 a 3.00 UMA",
+   "entrada": {
+    "sbc_diario": 330,
+    "prima_riesgo": "0.54355",
+    "anio": 2026,
+    "mes": 3
+   },
+   "esperado": {
+    "sbc": 330.0,
+    "dias": 31,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 2.51 a 3.00 UMA",
+    "total_patron": 2590.4,
+    "total_trabajador": 242.97,
+    "infonavit": 511.5,
+    "detalle": [
+     [
+      741.87,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      71.61,
+      25.58
+     ],
+     [
+      107.42,
+      38.36
+     ],
+     [
+      55.61,
+      0.0
+     ],
+     [
+      179.03,
+      63.94
+     ],
+     [
+      102.3,
+      0.0
+     ],
+     [
+      204.6,
+      0.0
+     ],
+     [
+      616.46,
+      0.0
+     ],
+     [
+      0.0,
+      115.09
+     ],
+     [
+      511.5,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "nombre": "Frontera norte, SBC de 450",
+   "entrada": {
+    "sbc_diario": 450,
+    "prima_riesgo": "0.54355",
+    "anio": 2026,
+    "mes": 5,
+    "zona": "frontera"
+   },
+   "esperado": {
+    "sbc": 450.0,
+    "dias": 31,
+    "rango_cesantia": "Cuota patronal, salario base de cotización de 3.51 a 4.00 UMA",
+    "total_patron": 3377.91,
+    "total_trabajador": 343.48,
+    "infonavit": 697.5,
+    "detalle": [
+     [
+      741.87,
+      0.0
+     ],
+     [
+      33.44,
+      12.16
+     ],
+     [
+      97.65,
+      34.88
+     ],
+     [
+      146.48,
+      52.31
+     ],
+     [
+      75.83,
+      0.0
+     ],
+     [
+      244.13,
+      87.19
+     ],
+     [
+      139.5,
+      0.0
+     ],
+     [
+      279.0,
+      0.0
+     ],
+     [
+      922.51,
+      0.0
+     ],
+     [
+      0.0,
+      156.94
+     ],
+     [
+      697.5,
+      0.0
+     ]
+    ]
+   }
+  }
+ ],
+ "vacaciones": [
+  {
+   "anios": 0,
+   "dias": 0
+  },
+  {
+   "anios": 1,
+   "dias": 12
+  },
+  {
+   "anios": 2,
+   "dias": 14
+  },
+  {
+   "anios": 3,
+   "dias": 16
+  },
+  {
+   "anios": 4,
+   "dias": 18
+  },
+  {
+   "anios": 5,
+   "dias": 20
+  },
+  {
+   "anios": 6,
+   "dias": 22
+  },
+  {
+   "anios": 10,
+   "dias": 22
+  },
+  {
+   "anios": 11,
+   "dias": 24
+  },
+  {
+   "anios": 15,
+   "dias": 24
+  },
+  {
+   "anios": 16,
+   "dias": 26
+  },
+  {
+   "anios": 20,
+   "dias": 26
+  },
+  {
+   "anios": 21,
+   "dias": 28
+  },
+  {
+   "anios": 25,
+   "dias": 28
+  },
+  {
+   "anios": 26,
+   "dias": 30
+  },
+  {
+   "anios": 30,
+   "dias": 30
+  },
+  {
+   "anios": 31,
+   "dias": 32
+  }
+ ],
+ "por_publicarse": [
+  {
+   "nombre": "ISR de un sueldo de 2027",
+   "funcion": "isr_sueldo",
+   "entrada": {
+    "ingreso": 10000,
+    "anio": 2027,
+    "mes": 1
+   },
+   "error_contiene": "2027"
+  },
+  {
+   "nombre": "Cuotas del IMSS de 2027 (falta el salario mínimo)",
+   "funcion": "cuotas_imss",
+   "entrada": {
+    "sbc_diario": 500,
+    "anio": 2027,
+    "mes": 1
+   },
+   "error_contiene": "salario mínimo"
+  },
+  {
+   "nombre": "Finiquito de febrero de 2027 (falta la UMA)",
+   "funcion": "finiquito",
+   "entrada": {
+    "fecha_de_ingreso": "2025-01-01",
+    "fecha_de_baja": "2027-02-15",
+    "salario_diario": 400
+   },
+   "error_contiene": "por publicarse"
+  },
+  {
+   "nombre": "Aguinaldo pagado en enero de 2027: exento con la UMA 2026, ISR por publicarse",
+   "funcion": "aguinaldo",
+   "entrada": {
+    "salario_diario": 400,
+    "sueldo_mensual": 12000,
+    "anio": 2027,
+    "mes": 1
+   },
+   "esperado": {
+    "monto": 6000.0,
+    "exento": 3519.3,
+    "isr": null
+   }
+  },
+  {
+   "nombre": "Aguinaldo de marzo de 2027: exento e ISR por publicarse",
+   "funcion": "aguinaldo",
+   "entrada": {
+    "salario_diario": 400,
+    "sueldo_mensual": 12000,
+    "anio": 2027,
+    "mes": 3
+   },
+   "esperado": {
+    "monto": 6000.0,
+    "exento": null,
+    "isr": null
+   }
+  }
+ ],
+ "errores": [
+  {
+   "nombre": "Año fuera de alcance",
+   "funcion": "isr_sueldo",
+   "entrada": {
+    "ingreso": 1000,
+    "anio": 2025,
+    "mes": 1
+   },
+   "error_contiene": "Año"
+  },
+  {
+   "nombre": "Periodo desconocido",
+   "funcion": "isr_sueldo",
+   "entrada": {
+    "ingreso": 1000,
+    "periodo": "anual"
+   },
+   "error_contiene": "Periodo"
+  },
+  {
+   "nombre": "Ingreso negativo",
+   "funcion": "isr_sueldo",
+   "entrada": {
+    "ingreso": -5
+   },
+   "error_contiene": "menor que"
+  },
+  {
+   "nombre": "Ingreso que no es número",
+   "funcion": "isr_sueldo",
+   "entrada": {
+    "ingreso": "mil"
+   },
+   "error_contiene": "número"
+  },
+  {
+   "nombre": "Aguinaldo de menos de quince días",
+   "funcion": "aguinaldo",
+   "entrada": {
+    "salario_diario": 300,
+    "dias_de_aguinaldo": 10
+   },
+   "error_contiene": "quince"
+  },
+  {
+   "nombre": "Prima vacacional menor que 25 %",
+   "funcion": "prima_vacacional",
+   "entrada": {
+    "salario_diario": 300,
+    "anios_de_servicio": 2,
+    "porcentaje": 20
+   },
+   "error_contiene": "25"
+  },
+  {
+   "nombre": "Baja antes del ingreso",
+   "funcion": "finiquito",
+   "entrada": {
+    "fecha_de_ingreso": "2026-05-01",
+    "fecha_de_baja": "2026-04-01",
+    "salario_diario": 300
+   },
+   "error_contiene": "anterior"
+  },
+  {
+   "nombre": "Fecha mal escrita",
+   "funcion": "finiquito",
+   "entrada": {
+    "fecha_de_ingreso": "01/05/2026",
+    "fecha_de_baja": "2026-06-01",
+    "salario_diario": 300
+   },
+   "error_contiene": "AAAA-MM-DD"
+  },
+  {
+   "nombre": "Método desconocido",
+   "funcion": "aguinaldo",
+   "entrada": {
+    "salario_diario": 400,
+    "metodo": "otro"
+   },
+   "error_contiene": "Método"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI DE EJEMPLO INVENTADO por Cumplida para pruebas: recibo de nómina (Nómina 1.2) de una quincena. No es un
+     comprobante real: el RFC, la CURP y el registro patronal son inventados (fechas imposibles, mes 13), el UUID es
+     inventado y el sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:nomina12="http://www.sat.gob.mx/nomina12"
+  xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="4.0" Serie="N" Folio="1" Fecha="2026-01-15T08:00:00" FormaPago="99" MetodoPago="PUE"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="7500.00" Descuento="1050.00" Moneda="MXN" Total="6450.00" TipoDeComprobante="N" Exportacion="01"
+  LugarExpedicion="45010">
+  <cfdi:Emisor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="TRAB991331AB5" Nombre="TRABAJADOR DE EJEMPLO" DomicilioFiscalReceptor="45010"
+    RegimenFiscalReceptor="605" UsoCFDI="CN01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111505" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago de nómina"
+      ValorUnitario="7500.00" Importe="7500.00" Descuento="1050.00" ObjetoImp="01"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <nomina12:Nomina Version="1.2" TipoNomina="O" FechaPago="2026-01-15" FechaInicialPago="2026-01-01"
+      FechaFinalPago="2026-01-15" NumDiasPagados="15.000" TotalPercepciones="7500.00" TotalDeducciones="1050.00"
+      TotalOtrosPagos="0.00">
+      <nomina12:Emisor RegistroPatronal="Z0000000000"/>
+      <nomina12:Receptor Curp="TRAB991331HJCRRR01" NumSeguridadSocial="00000000000" FechaInicioRelLaboral="2020-01-06"
+        Antigüedad="P313W" TipoContrato="01" Sindicalizado="No" TipoJornada="01" TipoRegimen="02" NumEmpleado="0001"
+        Departamento="Administración" Puesto="Auxiliar contable" RiesgoPuesto="1" PeriodicidadPago="04"
+        SalarioBaseCotApor="520.00" SalarioDiarioIntegrado="525.00" ClaveEntFed="JAL"/>
+      <nomina12:Percepciones TotalSueldos="7500.00" TotalGravado="7300.00" TotalExento="200.00">
+        <nomina12:Percepcion TipoPercepcion="001" Clave="P001" Concepto="Sueldo" ImporteGravado="7000.00" ImporteExento="0.00"/>
+        <nomina12:Percepcion TipoPercepcion="010" Clave="P010" Concepto="Premio de puntualidad" ImporteGravado="300.00" ImporteExento="200.00"/>
+      </nomina12:Percepciones>
+      <nomina12:Deducciones TotalOtrasDeducciones="400.00" TotalImpuestosRetenidos="650.00">
+        <nomina12:Deduccion TipoDeduccion="001" Clave="D001" Concepto="Seguridad social" Importe="180.00"/>
+        <nomina12:Deduccion TipoDeduccion="002" Clave="D002" Concepto="ISR" Importe="650.00"/>
+        <nomina12:Deduccion TipoDeduccion="011" Clave="D011" Concepto="Crédito Fonacot" Importe="220.00"/>
+      </nomina12:Deducciones>
+      <nomina12:OtrosPagos>
+        <nomina12:OtroPago TipoOtroPago="002" Clave="O002" Concepto="Subsidio para el empleo" Importe="0.00">
+          <nomina12:SubsidioAlEmpleo SubsidioCausado="0.00"/>
+        </nomina12:OtroPago>
+      </nomina12:OtrosPagos>
+    </nomina12:Nomina>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000009"
+      FechaTimbrado="2026-01-15T08:02:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

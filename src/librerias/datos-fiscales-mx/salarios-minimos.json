@@ -1,0 +1,38 @@
+{
+  "titulo": "Salarios mínimos generales",
+  "descripcion": "Salario mínimo general diario por zona que fija la CONASAMI y publica en el DOF. En la ZSMG, el incremento de 2026 se compone de 17.01 pesos de monto independiente de recuperación (MIR) más 6.5 % por fijación; en la ZLFN no se aplica el MIR.",
+  "fundamento": "Ley Federal del Trabajo, artículo 94 (los fija la Comisión Nacional de los Salarios Mínimos)",
+  "fecha_de_consulta": "2026-12-01",
+  "licencia": "CC BY 4.0 — cite «Cumplida, datos-fiscales-mx» y la fuente oficial",
+  "por_publicarse": [
+    {
+      "que": "Salarios mínimos de 2027",
+      "donde": "Diario Oficial de la Federación, resolución del Consejo de Representantes de la CONASAMI",
+      "cuando": "Al 1 de diciembre de 2026 no se ha publicado en el DOF. La de 2026 se publicó el 9 de diciembre de 2025."
+    }
+  ],
+  "registros": [
+    {
+      "anio": 2026,
+      "vigente_desde": "2026-01-01",
+      "codigo_dof": "5775534",
+      "fuente": "Resolución del H. Consejo de Representantes de la Comisión Nacional de los Salarios Mínimos que fija los salarios mínimos generales y profesionales que habrán de regir a partir del 1 de enero de 2026, rubro Tercero",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5775534",
+      "fecha_de_publicacion": "2025-12-09",
+      "zona": "Zona del Salario Mínimo General (ZSMG)",
+      "diario_mxn": "315.04",
+      "incremento_pct": "13.0"
+    },
+    {
+      "anio": 2026,
+      "vigente_desde": "2026-01-01",
+      "codigo_dof": "5775534",
+      "fuente": "Resolución del H. Consejo de Representantes de la Comisión Nacional de los Salarios Mínimos que fija los salarios mínimos generales y profesionales que habrán de regir a partir del 1 de enero de 2026, rubro Tercero",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5775534",
+      "fecha_de_publicacion": "2025-12-09",
+      "zona": "Zona Libre de la Frontera Norte (ZLFN)",
+      "diario_mxn": "440.87",
+      "incremento_pct": "5.0"
+    }
+  ]
+}

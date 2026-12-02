@@ -1,0 +1,70 @@
+{
+  "titulo": "Tasas mensuales de recargos por ejercicio",
+  "descripcion": "La tasa mensual de recargos en prórroga que fija la Ley de Ingresos de la Federación de cada ejercicio, y la de mora, que el artículo 21 del CFF obtiene incrementándola en 50 %. Verificado contra el texto de cada artículo en la Biblioteca fiscal de Cumplida.",
+  "incremento_de_mora_pct": "50",
+  "anios_tope_de_recargos": 5,
+  "fecha_de_consulta": "2026-11-19",
+  "licencia": "CC BY 4.0 — cite «Cumplida, datos-fiscales-mx» y la fuente oficial",
+  "registros": [
+    {
+      "ejercicio": 2022,
+      "tasa_mensual_prorroga_pct": "0.98",
+      "tasa_mensual_mora_pct": "1.47",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2022, artículo 8, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2022.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5635285",
+      "fecha_de_publicacion": "2021-11-12"
+    },
+    {
+      "ejercicio": 2023,
+      "tasa_mensual_prorroga_pct": "0.98",
+      "tasa_mensual_mora_pct": "1.47",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2023, artículo 8, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2023.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5671325",
+      "fecha_de_publicacion": "2022-11-14"
+    },
+    {
+      "ejercicio": 2024,
+      "tasa_mensual_prorroga_pct": "0.98",
+      "tasa_mensual_mora_pct": "1.47",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2024, artículo 8, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2024.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5708368",
+      "fecha_de_publicacion": "2023-11-13"
+    },
+    {
+      "ejercicio": 2025,
+      "tasa_mensual_prorroga_pct": "0.98",
+      "tasa_mensual_mora_pct": "1.47",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2025, artículo 8, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2025.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5745785",
+      "fecha_de_publicacion": "2024-12-19"
+    },
+    {
+      "ejercicio": 2026,
+      "tasa_mensual_prorroga_pct": "1.38",
+      "tasa_mensual_mora_pct": "2.07",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2026, artículo 11, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2026.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5772357",
+      "fecha_de_publicacion": "2025-11-07"
+    },
+    {
+      "ejercicio": 2027,
+      "tasa_mensual_prorroga_pct": "1.38",
+      "tasa_mensual_mora_pct": "2.07",
+      "fundamento_prorroga": "Ley de Ingresos de la Federación para 2027, artículo 11, fracción I",
+      "fundamento_mora": "Código Fiscal de la Federación, artículo 21: la tasa de prórroga incrementada en 50 %",
+      "fuente": "Decreto por el que se expide la Ley de Ingresos de la Federación para el Ejercicio Fiscal de 2027.",
+      "url": "https://dof.gob.mx/nota_to_doc.php?codnota=5803757",
+      "fecha_de_publicacion": "2026-11-13"
+    }
+  ]
+}

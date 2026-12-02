@@ -1,0 +1,55 @@
+{
+  "name": "herramientas-fiscales-mcp",
+  "version": "0.1.0",
+  "description": "Servidor MCP local de herramientas fiscales de México: RFC y CURP, plazos en días hábiles, recargos y actualización, lectura de CFDI, listas 69-B, ISR de sueldos, aguinaldo, finiquito y tarifas oficiales, con su procedimiento y su fundamento.",
+  "mcpName": "com.cumplida/herramientas-fiscales",
+  "type": "module",
+  "bin": {
+    "herramientas-fiscales-mcp": "src/servidor.js"
+  },
+  "main": "src/servidor.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test",
+    "librerias:integridad": "node herramientas/librerias.mjs --integridad",
+    "librerias:revisar": "node herramientas/librerias.mjs --revisar",
+    "librerias:actualizar": "node herramientas/librerias.mjs --actualizar"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mexico",
+    "sat",
+    "cfdi",
+    "rfc",
+    "impuestos",
+    "fiscal",
+    "nomina"
+  ],
+  "author": "Cumplida <hola@cumplida.com> (https://cumplida.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/Cumplida/herramientas-fiscales-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cumplida/herramientas-fiscales-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cumplida/herramientas-fiscales-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

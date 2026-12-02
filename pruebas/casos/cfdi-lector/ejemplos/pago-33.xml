@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI 3.3 DE EJEMPLO INVENTADO por Cumplida para pruebas: recibo electrónico de pago (Pagos 1.0) en dólares que
+     paga la mitad de ingreso-33.xml. No es un comprobante real: el RFC del emisor tiene una fecha imposible (mes 13),
+     los UUID son inventados y el sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/3" xmlns:pago10="http://www.sat.gob.mx/Pagos"
+  xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="3.3" Serie="RP" Folio="21" Fecha="2021-06-16T09:00:00"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="0" Moneda="XXX" Total="0" TipoDeComprobante="P" LugarExpedicion="45010">
+  <cfdi:Emisor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="XEXX010101000" Nombre="CLIENTE EXTRANJERO DE EJEMPLO" ResidenciaFiscal="USA"
+    NumRegIdTrib="000000000" UsoCFDI="P01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111506" Cantidad="1" ClaveUnidad="ACT" Descripcion="Pago" ValorUnitario="0" Importe="0"/>
+  </cfdi:Conceptos>
+  <cfdi:Complemento>
+    <pago10:Pagos Version="1.0">
+      <pago10:Pago FechaPago="2021-06-15T12:00:00" FormaDePagoP="03" MonedaP="USD" TipoCambioP="20.000000" Monto="500.00"
+        NumOperacion="SWIFT-EJEMPLO-0001">
+        <pago10:DoctoRelacionado IdDocumento="00000000-0000-4000-8000-000000000007" Serie="E" Folio="88" MonedaDR="USD"
+          MetodoDePagoDR="PPD" NumParcialidad="1" ImpSaldoAnt="1000.00" ImpPagado="500.00" ImpSaldoInsoluto="500.00"/>
+      </pago10:Pago>
+    </pago10:Pagos>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000008"
+      FechaTimbrado="2021-06-16T09:01:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

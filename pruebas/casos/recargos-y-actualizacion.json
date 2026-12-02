@@ -1,0 +1,98 @@
+{
+  "descripcion": "Batería compartida: la corren las pruebas de JavaScript (js/test) y de Python (python/tests). Los INPC son los publicados en el DOF salvo donde el caso dice «hipotético».",
+  "calcular": [
+    {
+      "nombre": "Ejemplo del README: pago provisional de enero de 2026 pagado el 20 de noviembre",
+      "entrada": { "monto": 10000, "fecha_limite": "2026-02-17", "fecha_de_pago": "2026-11-20" },
+      "factor": "1.0239", "inpc_antiguo": "2026-01", "inpc_reciente": "2026-10",
+      "actualizacion": 239.0, "recargos": 2119.47, "tasa_total": "20.70", "meses_con_recargos": 10,
+      "a_pagar": { "contribucion": 10000, "actualizacion": 239, "recargos": 2119, "total": 12358 }
+    },
+    {
+      "nombre": "Cruza de 2025 (1.47 %) a 2026 (2.07 %)",
+      "entrada": { "monto": 25000, "fecha_limite": "2025-11-17", "fecha_de_pago": "2026-03-05" },
+      "factor": "1.0183", "inpc_antiguo": "2025-10", "inpc_reciente": "2026-02",
+      "actualizacion": 457.5, "recargos": 1802.39, "tasa_total": "7.08", "meses_con_recargos": 4,
+      "por_anio": [[2025, 2, "1.47"], [2026, 2, "2.07"]],
+      "a_pagar": { "contribucion": 25000, "actualizacion": 457, "recargos": 1802, "total": 27259 }
+    },
+    {
+      "nombre": "Más de cinco años: sólo 60 meses de recargos",
+      "entrada": { "monto": 5000, "fecha_limite": "2021-03-17", "fecha_de_pago": "2026-11-20" },
+      "factor": "1.3256", "inpc_antiguo": "2021-02", "inpc_reciente": "2026-10",
+      "tasa_total": "89.40", "meses_con_recargos": 60,
+      "por_anio": [[2021, 10, "1.47"], [2022, 12, "1.47"], [2023, 12, "1.47"], [2024, 12, "1.47"], [2025, 12, "1.47"], [2026, 2, "2.07"]],
+      "a_pagar": { "contribucion": 5000, "actualizacion": 1628, "recargos": 5925, "total": 12553 },
+      "aviso_contiene": "cinco años"
+    },
+    {
+      "nombre": "Falta el INPC de noviembre de 2026: se usa el último publicado y se avisa",
+      "entrada": { "monto": 8000, "fecha_limite": "2026-11-17", "fecha_de_pago": "2026-12-20" },
+      "factor": "1.0000", "inpc_antiguo": "2026-10", "inpc_reciente": "2026-10",
+      "actualizacion": 0.0, "recargos": 331.2, "tasa_total": "4.14", "meses_con_recargos": 2,
+      "aviso_contiene": "segundo párrafo"
+    },
+    {
+      "nombre": "INPC de noviembre de 2026 proporcionado (valor hipotético para la prueba)",
+      "entrada": { "monto": 8000, "fecha_limite": "2026-11-17", "fecha_de_pago": "2026-12-20", "inpc": { "2026-11": "148.000" } },
+      "factor": "1.0066", "inpc_antiguo": "2026-10", "inpc_reciente": "2026-11",
+      "actualizacion": 52.8, "recargos": 333.39, "tasa_total": "4.14", "meses_con_recargos": 2
+    },
+    {
+      "nombre": "Pagado a tiempo: nada que agregar",
+      "entrada": { "monto": 1000, "fecha_limite": "2026-03-17", "fecha_de_pago": "2026-03-17" },
+      "factor": "1.0000", "actualizacion": 0.0, "recargos": 0.0, "tasa_total": "0.00", "meses_con_recargos": 0,
+      "a_pagar": { "contribucion": 1000, "actualizacion": 0, "recargos": 0, "total": 1000 },
+      "aviso_contiene": "a más tardar"
+    },
+    {
+      "nombre": "Tarde, pero en el mismo mes: sin actualización, un mes de recargos",
+      "entrada": { "monto": 1000, "fecha_limite": "2026-03-17", "fecha_de_pago": "2026-03-25" },
+      "factor": "1.0000", "actualizacion": 0.0, "recargos": 20.7, "tasa_total": "2.07", "meses_con_recargos": 1,
+      "a_pagar": { "contribucion": 1000, "actualizacion": 0, "recargos": 21, "total": 1021 },
+      "aviso_contiene": "fracciones de mes"
+    },
+    {
+      "nombre": "El INPC bajó (mayo de 2026): el factor es 1",
+      "entrada": { "monto": 1000, "fecha_limite": "2026-05-17", "fecha_de_pago": "2026-06-20" },
+      "factor": "1.0000", "inpc_antiguo": "2026-04", "inpc_reciente": "2026-05",
+      "actualizacion": 0.0, "recargos": 41.4, "tasa_total": "4.14", "meses_con_recargos": 2,
+      "aviso_contiene": "quinto párrafo"
+    },
+    {
+      "nombre": "Vence el 31 de enero: el primer mes termina el 28 de febrero",
+      "entrada": { "monto": 1000, "fecha_limite": "2026-01-31", "fecha_de_pago": "2026-03-01" },
+      "factor": "1.0088", "inpc_antiguo": "2025-12", "inpc_reciente": "2026-02",
+      "actualizacion": 8.8, "recargos": 41.76, "tasa_total": "4.14", "meses_con_recargos": 2,
+      "detalle": [["2026-02-01", "2026-02-28"], ["2026-03-01", "2026-03-31"]]
+    }
+  ],
+  "tasas_de_mora": [
+    { "anio": 2021, "tasa": "1.47" },
+    { "anio": 2025, "tasa": "1.47" },
+    { "anio": 2026, "tasa": "2.07" },
+    { "anio": 2027, "tasa": "2.07" },
+    { "anio": 2020, "tasa": null },
+    { "anio": 2030, "prorroga_hipotetica": "0.75", "tasa": "1.13" }
+  ],
+  "factor": [
+    { "reciente": "147.026", "antiguo": "143.588", "factor": "1.0239" },
+    { "reciente": "147.026", "antiguo": "143.588", "redondeo": "redondear", "factor": "1.0239" },
+    { "reciente": "100.006", "antiguo": "100.000", "factor": "1.0000" },
+    { "reciente": "100.006", "antiguo": "100.000", "redondeo": "redondear", "factor": "1.0001" },
+    { "reciente": "140.000", "antiguo": "141.000", "factor": "1.0000", "menor_que_uno": true }
+  ],
+  "ajuste_a_pesos": [
+    { "monto": 2119.50, "pesos": 2119 },
+    { "monto": 2119.51, "pesos": 2120 },
+    { "monto": 0.50, "pesos": 0 },
+    { "monto": 0.51, "pesos": 1 },
+    { "monto": 239, "pesos": 239 }
+  ],
+  "errores": [
+    { "nombre": "Falta el INPC antiguo", "entrada": { "monto": 1000, "fecha_limite": "2018-05-17", "fecha_de_pago": "2020-01-10" }, "contiene": "No hay INPC de abril de 2018" },
+    { "nombre": "Falta la tasa de un año", "entrada": { "monto": 1000, "fecha_limite": "2020-12-17", "fecha_de_pago": "2021-02-10" }, "contiene": "No hay tasa de recargos para 2020" },
+    { "nombre": "Fecha que no existe", "entrada": { "monto": 1000, "fecha_limite": "2026-02-30", "fecha_de_pago": "2026-03-10" }, "contiene": "no existe" },
+    { "nombre": "Monto negativo", "entrada": { "monto": -5, "fecha_limite": "2026-02-17", "fecha_de_pago": "2026-03-10" }, "contiene": "número positivo" }
+  ]
+}

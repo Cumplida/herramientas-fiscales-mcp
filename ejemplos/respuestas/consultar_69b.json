@@ -1,0 +1,112 @@
+{
+  "herramienta": "consultar_69b",
+  "argumentos": {
+    "rfcs": [
+      "EJE010101AB1",
+      "PRUE800101AB2",
+      "SIN123456ZZ9"
+    ]
+  },
+  "respuesta": {
+    "resultado": {
+      "fecha_de_corte_69b": "2026-10-31",
+      "fuente_69b": {
+        "descargado_el": "2026-12-01"
+      },
+      "url_69b": "archivo local indicado en HERRAMIENTAS_FISCALES_69B_URL",
+      "revisados": 3,
+      "repetidos": 0,
+      "genericos": [],
+      "coincidencias": [
+        {
+          "rfc": "EJE010101AB1",
+          "nombre": "EJEMPLO DE AVALÚOS, S.A. DE C.V.",
+          "registros": [
+            {
+              "lista": "69-B",
+              "rfc": "EJE010101AB1",
+              "nombre": "EJEMPLO DE AVALÚOS, S.A. DE C.V.",
+              "situacion": "Definitivo",
+              "presuncion_publicacion_dof": "2025-03-10",
+              "definitivo_publicacion_dof": "2025-09-22",
+              "plazo_octavo_parrafo": {
+                "publicacion_dof": "2025-09-22",
+                "dias_habiles": 30,
+                "vence": "2025-11-03",
+                "vencido": true,
+                "avisos": []
+              }
+            },
+            {
+              "lista": "69-B",
+              "rfc": "EJE010101AB1",
+              "nombre": "EJEMPLO DE AVALÚOS, S.A. DE C.V.",
+              "situacion": "Sentencia Favorable",
+              "presuncion_publicacion_dof": "2019-01-15",
+              "definitivo_publicacion_dof": "2019-06-03"
+            }
+          ]
+        },
+        {
+          "rfc": "PRUE800101AB2",
+          "nombre": "PRUEBA PÉREZ ÑANDÚ",
+          "registros": [
+            {
+              "lista": "69-B",
+              "rfc": "PRUE800101AB2",
+              "nombre": "PRUEBA PÉREZ ÑANDÚ",
+              "situacion": "Presunto",
+              "presuncion_publicacion_dof": "2026-08-14",
+              "definitivo_publicacion_dof": ""
+            }
+          ]
+        }
+      ],
+      "sin_coincidencia": [
+        "SIN123456ZZ9"
+      ],
+      "por_situacion": {
+        "69-B · Definitivo": 1,
+        "69-B · Sentencia Favorable": 1,
+        "69-B · Presunto": 1
+      },
+      "advertencia": "La situación de un contribuyente puede cambiar después de la fecha de corte del SAT.",
+      "consultado_el": "2026-12-01"
+    },
+    "procedimiento": [
+      "Se descargó el listado del 69-B normalizado por listas-69b-mx: corte del SAT al 2026-10-31, archivo del SAT descargado el 2026-12-01 (archivo local indicado en HERRAMIENTAS_FISCALES_69B_URL).",
+      "Se revisaron 3 RFC distintos.",
+      "Aparecen 2: EJE010101AB1 (69-B Definitivo, 69-B Sentencia Favorable); PRUE800101AB2 (69-B Presunto).",
+      "Para cada definitivo se contaron treinta días hábiles desde el día siguiente a su publicación en el DOF (CFF 69-B, octavo párrafo; CFF 12): EJE010101AB1 vence el 2025-11-03 (ya vencido)."
+    ],
+    "fundamento": [
+      "CFF, artículo 69-B, texto vigente desde el 1 de enero de 2022 (DOF del 12 de noviembre de 2021): presunción de operaciones inexistentes, listado definitivo (cuarto párrafo), sin efecto fiscal alguno (quinto), desvirtuados y sentencias favorables (sexto) y treinta días siguientes a la publicación para acreditar la operación o corregir la situación (octavo).",
+      "CFF, artículo 12, texto vigente desde el 1 de enero de 2022 (DOF del 12 de noviembre de 2021): primer párrafo (sábados, domingos y días de descanso), segundo párrafo (vacaciones generales de las autoridades fiscales, salvo para declarar y pagar), cuarto párrafo (plazos por mes o año) y quinto párrafo (prórroga al siguiente día hábil)."
+    ],
+    "avisos": [
+      "La situación de un contribuyente puede cambiar después de la fecha de corte del SAT.",
+      "Una coincidencia de RFC no prueba que la operación de su cliente haya sido inexistente, ni su ausencia que sea real: lo decide la autoridad con las pruebas del caso."
+    ],
+    "no_hace": [
+      "No dice si una operación fue real ni si un CFDI es deducible o su IVA acreditable.",
+      "No sabe de cambios posteriores al corte del SAT: confirme en el portal del SAT antes de actuar.",
+      "No cruza por nombre ni enriquece los datos: publica lo que publica el SAT.",
+      "El plazo del octavo párrafo se cuenta desde la publicación del listado definitivo en el DOF; no considera notificaciones particulares."
+    ],
+    "fuente": [
+      {
+        "libreria": "listas-69b-mx",
+        "version": "0.1.0",
+        "commit": "10638d54933006f9f30e7cf4339994540131fb1c",
+        "repositorio": "https://github.com/Cumplida/listas-69b-mx"
+      },
+      {
+        "libreria": "dias-habiles-fiscales",
+        "version": "0.1.0",
+        "commit": "59eebefc9e2a64fc34887a2cb14b849f3400598e",
+        "repositorio": "https://github.com/Cumplida/dias-habiles-fiscales"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}

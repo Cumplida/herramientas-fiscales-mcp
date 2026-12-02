@@ -1,0 +1,23 @@
+name: Propuesta
+description: Una mejora o una función nueva.
+title: "[Propuesta] "
+labels: ["propuesta"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: Para quién y en qué situación. Un caso concreto ayuda.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué propone
+    validations:
+      required: true
+  - type: textarea
+    id: fundamento
+    attributes:
+      label: Fundamento
+      description: Si la propuesta depende de una disposición o de un dato oficial, su cita y su liga.

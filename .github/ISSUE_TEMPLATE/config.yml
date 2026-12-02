@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidad de seguridad
+    url: https://github.com/Cumplida/herramientas-fiscales-mcp/security/policy
+    about: Por correo, no en un issue público.
+  - name: Soporte de Cumplida, el producto
+    url: https://cumplida.com/soporte
+    about: Preguntas sobre la aplicación, las cuentas y los conectores del despacho.
+  - name: Biblioteca fiscal de Cumplida
+    url: https://github.com/Cumplida/biblioteca-fiscal-mcp
+    about: Ley fiscal mexicana y jurisprudencia vigentes a una fecha, por MCP, sin cuenta.

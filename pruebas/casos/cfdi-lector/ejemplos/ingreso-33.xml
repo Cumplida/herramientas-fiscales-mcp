@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI 3.3 DE EJEMPLO INVENTADO por Cumplida para pruebas: exportación de servicios en dólares que sustituye a otro
+     CFDI. No es un comprobante real: el RFC del emisor tiene una fecha imposible (mes 13), los UUID son inventados y el
+     sello y el certificado son texto falso. No sirve ante el SAT. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/3" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+  Version="3.3" Serie="E" Folio="88" Fecha="2021-05-10T11:00:00" FormaPago="99" MetodoPago="PPD"
+  NoCertificado="00000000000000000000" Certificado="CERTIFICADO-FALSO-DE-EJEMPLO" Sello="SELLO-FALSO-DE-EJEMPLO"
+  SubTotal="1000.00" Moneda="USD" TipoCambio="20.5000" Total="1000.00" TipoDeComprobante="I" LugarExpedicion="45010">
+  <cfdi:CfdiRelacionados TipoRelacion="04">
+    <cfdi:CfdiRelacionado UUID="00000000-0000-4000-8000-000000000099"/>
+  </cfdi:CfdiRelacionados>
+  <cfdi:Emisor Rfc="EMP991331AB1" Nombre="EMPRESA DE EJEMPLO" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="XEXX010101000" Nombre="CLIENTE EXTRANJERO DE EJEMPLO" ResidenciaFiscal="USA"
+    NumRegIdTrib="000000000" UsoCFDI="P01"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="81111500" Cantidad="1" ClaveUnidad="E48" Unidad="Servicio"
+      Descripcion="Desarrollo de software de ejemplo" ValorUnitario="1000.00" Importe="1000.00">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="1000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="0.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.000000" Importe="0.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="00000000-0000-4000-8000-000000000007"
+      FechaTimbrado="2021-05-10T11:02:00" RfcProvCertif="PAC991331AA1" SelloCFD="SELLO-FALSO-DE-EJEMPLO"
+      NoCertificadoSAT="00000000000000000000" SelloSAT="SELLO-SAT-FALSO-DE-EJEMPLO"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

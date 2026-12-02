@@ -1,0 +1,64 @@
+{
+  "herramienta": "calcular_isr_sueldo",
+  "argumentos": {
+    "ingreso": 15000,
+    "periodo": "mensual",
+    "anio": 2026,
+    "mes": 11
+  },
+  "respuesta": {
+    "resultado": {
+      "ingreso": 15000,
+      "periodo": "mensual",
+      "anio": 2026,
+      "mes": 11,
+      "tarifa": {
+        "base": 15000,
+        "renglon": 5,
+        "limiteInferior": 14644.65,
+        "excedente": 355.35,
+        "tasa": 17.92,
+        "impuestoMarginal": 63.68,
+        "cuotaFija": 1339.14,
+        "isr": 1402.82
+      },
+      "isrTarifa": 1402.82,
+      "subsidio": 0,
+      "isrARetener": 1402.82,
+      "subsidioNoEntregado": 0,
+      "avisos": []
+    },
+    "procedimiento": [
+      "Ingreso gravado del periodo: 15,000.00. Sueldo y demás percepciones gravadas del periodo, sin las partes exentas.",
+      "Renglón 5 de la tarifa mensual de 2026: 14,644.65. Límite inferior del renglón en que cae el ingreso.",
+      "Excedente sobre el límite inferior: 355.35",
+      "Impuesto marginal (17.92 % del excedente): 63.68",
+      "Cuota fija del renglón: 1,339.14",
+      "ISR según tarifa: 1,402.82. Impuesto marginal más cuota fija.",
+      "Subsidio para el empleo: 0.00. El ingreso del mes (15,000.00) excede de 11,492.66: no hay subsidio.",
+      "ISR a retener: 1,402.82. ISR según tarifa menos subsidio."
+    ],
+    "fundamento": [
+      "LISR, artículo 96: Retención mensual sobre la totalidad de los ingresos del mes con la tarifa; no se retiene a quien en el mes sólo percibe un salario mínimo general; pagos del artículo 95: tasa del impuesto del último sueldo mensual ordinario entre ese sueldo; si son menores a ese sueldo, se les aplica la tarifa. (Texto vigente desde el 1 de enero de 2014 (DOF del 11 de diciembre de 2013).) https://cumplida.com/biblioteca/ley/lisr/96?fecha=2026-12-01",
+      "Anexo 8 de la RMF para 2026, rubro B: Tarifas para pagos de 1, 7, 10 y 15 días y mensual, correspondientes a 2026, del artículo 96 de la LISR. (Vigente desde el 1 de enero de 2026 (DOF del 28 de diciembre de 2025).) https://dof.gob.mx/nota_detalle.php?codigo=5777219&fecha=28/12/2025",
+      "Decreto que otorga el subsidio para el empleo, artículo Segundo: Subsidio mensual igual al valor mensual de la UMA por 15.02 % para quien en el mes perciba ingresos base del ISR de no más de 11,492.66 pesos (sin contar los pagos por separación); se aplica contra el ISR del mes; lo que exceda al impuesto no se entrega ni se arrastra; en periodos menores a un mes, la cantidad mensual entre 30.4 por los días del periodo, sin exceder la mensual. (Texto vigente desde el 1 de enero de 2026 (DOF del 31 de diciembre de 2025).) https://dof.gob.mx/nota_to_doc.php?codnota=5777649"
+    ],
+    "avisos": [
+      "Cálculo con los datos que usted escribe; no sustituye la revisión de su contador."
+    ],
+    "no_hace": [
+      "Calcula con los datos que usted escribe; no revisa contratos, recibos ni si cada concepto procede.",
+      "No hace el cálculo anual del ISR (artículo 97 de la LISR) ni el de las cuotas de seguridad social del periodo.",
+      "No separa las percepciones exentas: désele el ingreso gravado."
+    ],
+    "fuente": [
+      {
+        "libreria": "calculadoras-de-nomina-mx",
+        "version": "0.1.0",
+        "commit": "da2f6ce5d8a704ed7fda45ee27ff20b4c6c16e87",
+        "repositorio": "https://github.com/Cumplida/calculadoras-de-nomina-mx"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "herramienta": "validar_rfc",
+  "argumentos": {
+    "rfc": "ZZZ991231AB3"
+  },
+  "respuesta": {
+    "resultado": {
+      "entrada": "ZZZ991231AB3",
+      "rfc": "ZZZ991231AB3",
+      "valido": false,
+      "tipo": "moral",
+      "errores": [
+        {
+          "codigo": "DIGITO_VERIFICADOR",
+          "mensaje": "El dígito verificador no coincide: con los primeros 11 caracteres debería ser «2» y dice «3». Casi siempre es un error de captura en alguna posición."
+        }
+      ],
+      "advertencias": [],
+      "fecha": {
+        "anio": "99",
+        "mes": "12",
+        "dia": "31"
+      },
+      "digitoEsperado": "2"
+    },
+    "procedimiento": [
+      "Se normalizó la entrada «ZZZ991231AB3» a ZZZ991231AB3: mayúsculas, sin espacios, guiones ni puntos.",
+      "Se revisó la estructura: cuatro letras (persona física) o tres (persona moral), fecha AAMMDD y homoclave de tres caracteres.",
+      "Se revisó que la fecha exista: año 99, mes 12, día 31 (el siglo no viene en el RFC).",
+      "Se calculó el dígito verificador de módulo 11 con los demás caracteres: debe ser 2; el RFC trae 3.",
+      "Resultado: no es válido (DIGITO_VERIFICADOR)."
+    ],
+    "fundamento": [
+      "RMF para 2026, regla 2.7.1.23 (DOF del 28 de diciembre de 2025): XAXX010101000 sin RFC del receptor y XEXX010101000 para residentes en el extranjero no inscritos; regla 2.7.1.21 y CFF, artículos 29 y 29-A, fracción IV.",
+      "Instructivo del SAT para generar el RFC (homoclave y dígito verificador de módulo 11). No se publica en el DOF."
+    ],
+    "avisos": [],
+    "no_hace": [
+      "No consulta al SAT: un RFC bien formado puede no existir, estar suspendido o ser de otra persona. Para confirmarlo, el servicio de validación de RFC del SAT.",
+      "No revisa las listas de los artículos 69 y 69-B (para eso, consultar_69b)."
+    ],
+    "fuente": [
+      {
+        "libreria": "rfc-mx",
+        "version": "0.1.0",
+        "commit": "b4440af6d183615ef9c10bf2cd34f116e43f81a8",
+        "repositorio": "https://github.com/Cumplida/rfc-mx"
+      }
+    ],
+    "ley_vigente": "Esta herramienta calcula; no lee la ley. Para el texto vigente a la fecha del hecho use la Biblioteca fiscal de Cumplida (conector https://mcp.cumplida.com/mcp, herramientas normativa_vigente y leer_disposicion) y cite la versión y el DOF que devuelva."
+  }
+}
